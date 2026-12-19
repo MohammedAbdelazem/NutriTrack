@@ -1,0 +1,1424 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#187B50">
+<title>NutriTrack — Egyptian Calorie Tracker</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23187B50'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F3F7F2' font-family='Arial, sans-serif' font-size='36' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} :root{--ink:#19372b;--muted:#64766b;--green:#187b50;--line:#dce7df;--paper:#fff;--bg:#f3f7f2;--red:#b33232} body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65} button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #70b992;outline-offset:3px}button{border:0} .wrap{max-width:1240px;margin:auto;padding:0 30px}header{background:#fff;border-bottom:1px solid var(--line)}.header{height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:15px;background:#16794e;display:grid;place-items:center;color:white}.brand-name{font:700 25px Arial,sans-serif;letter-spacing:-1px;direction:ltr}.tag{font-size:12px;color:var(--muted)}.local{display:flex;align-items:center;gap:7px;font-size:12px;color:#37684b;background:#edf7ef;padding:7px 13px;border-radius:30px}.dot{width:8px;height:8px;background:#289461;border-radius:50%}.notice{background:#e5f1e6;border-bottom:1px solid #d4e6d6;color:#365c40;text-align:center;padding:8px 12px;font-size:13px}.notice b{font-weight:700}.notice svg{vertical-align:middle;margin-left:5px}main{padding-top:30px!important;padding-bottom:42px!important}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.eyebrow{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:.2px}.intro h1{font-size:clamp(25px,3vw,37px);margin:3px 0 0;line-height:1.4}.intro p{margin:3px 0 0;color:var(--muted);font-size:14px}.date{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);padding:8px 13px;border-radius:12px;white-space:nowrap}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#176044,#208354 68%,#279260);color:white;border-radius:23px;padding:25px 28px;display:flex;align-items:center;gap:32px;box-shadow:0 8px 20px #1c58351a;margin-bottom:24px}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}.hero:before{width:330px;height:330px;left:-110px;top:-195px}.hero:after{width:270px;height:270px;left:-80px;top:-165px}.hero-main{flex:1;z-index:1}.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.hero h2{font-size:19px;margin:0}.ghost{border:1px solid #ffffff70;background:#ffffff15;color:white;border-radius:10px;padding:6px 12px;font-size:12px}.metrics{display:flex;gap:24px;margin:15px 0 18px}.metric{flex:1}.metric+.metric{border-right:1px solid #ffffff42;padding-right:22px}.metric small{display:block;color:#d3edda;font-size:12px}.metric strong{font:700 32px Arial,sans-serif;display:inline-block;direction:ltr;line-height:1.3}.unit{font-size:12px;color:#dbecdf;margin-right:4px}.track{height:11px;border-radius:20px;background:#ffffff38;overflow:hidden;direction:rtl}.fill{height:100%;background:#a8f0a1;border-radius:20px;transition:width .25s}.fill.over{background:#ff6868}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:#dcf0df;margin-top:6px}.ring{width:116px;height:116px;flex:none;position:relative;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#a8f0a1 var(--pct),#ffffff35 0);direction:ltr;z-index:1}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#20794e}.ring span{position:relative;font:700 23px Arial,sans-serif}.ring.over{background:conic-gradient(#ff6868 var(--pct),#ffffff35 0)}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:0 3px 12px #163c2410}.section-head{display:flex;align-items:center;gap:11px;margin-bottom:17px}.iconbox{width:39px;height:39px;background:#e5f3e8;color:var(--green);border-radius:12px;display:grid;place-items:center;flex:none}.section-head h2{font-size:20px;margin:0;line-height:1.5}.section-head p{font-size:12px;color:var(--muted);margin:0}.search{position:relative}.search svg{position:absolute;right:13px;top:14px;color:#63766a}.search input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:#f8faf7;padding:0 42px 0 12px;color:var(--ink)}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 17px}.chip{border:1px solid var(--line);background:white;color:#53665a;border-radius:22px;padding:6px 14px;font-size:13px}.chip.active{background:#187b50;border-color:#187b50;color:white}.foods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:424px;overflow:auto;padding:2px;scrollbar-width:thin;scrollbar-color:#c3d7c8 transparent}.food{display:flex;align-items:center;text-align:right;gap:10px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px;min-width:0;position:relative;transition:background .15s,border .15s}.food:hover,.food.selected{border-color:#3b9d66;background:#f0f8ef}.food-art{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:var(--tint);font-size:27px;flex:none}.food-info{min-width:0;flex:1}.food-info b{display:block;font-size:14px;line-height:1.5}.food-info small{display:block;color:var(--muted);font-size:11px}.kcal{color:var(--green);font-weight:700;font-size:12px;white-space:nowrap}.add-form{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}.selected-name{font-size:13px;color:var(--green);font-weight:bold;margin-bottom:10px}.fields{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}label{font-size:12px;font-weight:bold;display:block;color:#43594b}input,select{color:var(--ink)}.fields input,.fields select,.dialog-input{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:#fafcf9;padding:9px 11px;margin-top:4px;height:43px}.primary{background:var(--green);color:white;border-radius:12px;padding:11px 16px;font-weight:bold;width:100%;margin-top:12px}.primary:disabled{opacity:.48;cursor:not-allowed}.error{color:var(--red);font-size:12px;min-height:0}.side{display:grid;gap:18px}.log-list{display:grid;gap:8px}.empty{background:#f5f8f3;border:1px dashed #cdddcf;border-radius:14px;text-align:center;padding:20px 10px;color:var(--muted);font-size:13px}.empty svg{color:#82a38a;display:block;margin:0 auto 7px}.entry{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:9px 0}.entry .food-art{width:36px;height:36px;font-size:21px;border-radius:10px}.entry-info{flex:1;min-width:0;font-size:13px}.entry-info small{display:block;color:var(--muted);font-size:11px}.delete{background:#fff1ef;color:#a72f2f;border-radius:9px;width:30px;height:30px;display:grid;place-items:center}.reset{margin-top:13px;border:1px solid #e8c8c3;color:#a43b32;background:#fff8f6;padding:8px 12px;border-radius:10px;width:100%;font-size:13px}.reset:disabled{opacity:.5;cursor:not-allowed}.bars{display:grid;gap:13px}.bar-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;color:#425a49}.bar-track{height:9px;border-radius:20px;background:#eaf0e8;overflow:hidden}.bar-fill{height:100%;border-radius:20px;background:#4b9a65;transition:width .2s}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}.history{margin-top:18px}.history-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}.history-row:last-child{border:0}dialog{border:1px solid var(--line);border-radius:20px;color:var(--ink);width:min(380px,calc(100% - 28px));padding:23px;box-shadow:0 15px 60px #17382535}dialog::backdrop{background:#142d2180}dialog h2{margin:0 0 10px;font-size:20px}dialog p{font-size:14px;color:var(--muted)}.dialog-actions{display:flex;gap:8px;margin-top:14px}.dialog-actions button{flex:1;margin:0}.secondary{background:#edf3ec;color:var(--ink);border-radius:10px;padding:9px}.danger{background:#b33232}.toast{position:fixed;bottom:18px;right:18px;background:#193e2c;color:white;padding:10px 16px;border-radius:12px;z-index:4;font-size:14px}.hidden,[hidden]{display:none!important}svg{flex:none} @media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr;align-items:start}.foods{max-height:350px}} @media(max-width:560px){.wrap{padding:0 15px}.header{height:65px}.mark{width:39px;height:39px}.brand-name{font-size:22px}.tag{font-size:10px}.local{font-size:0;padding:8px}.notice{font-size:11px}main{padding-top:20px!important}.intro{align-items:start;flex-direction:column;gap:8px}.date{padding:5px 9px;font-size:11px}.hero{padding:17px;gap:12px;border-radius:18px}.ring{width:65px;height:65px}.ring:before{inset:6px}.ring span{font-size:15px}.hero h2{font-size:16px}.metrics{gap:8px;margin:12px 0}.metric+.metric{padding-right:8px}.metric strong{font-size:23px}.unit{font-size:10px}.hero-top{flex-wrap:wrap}.panel{padding:15px;border-radius:16px}.side{grid-template-columns:1fr}.foods{gap:7px;max-height:350px}.food{padding:7px;gap:6px;align-items:start;flex-direction:column}.food-art{width:36px;height:36px;font-size:21px}.food-info b{font-size:13px}.chips{gap:5px}.chip{padding:5px 10px;font-size:12px}.layout{gap:14px}}
+.tabs{display:flex;gap:6px;background:#edf4ed;border:1px solid var(--line);padding:4px;border-radius:13px}.tab{background:transparent;color:#45624e;border-radius:9px;padding:7px 13px;font-size:13px;font-weight:bold}.tab[aria-selected="true"]{background:#187b50;color:white}.advisor{padding-top:28px!important;padding-bottom:40px!important}.advisor-notice{background:#e7f2e7;border:1px solid #d1e5d3;border-radius:13px;padding:10px 14px;margin-bottom:18px;color:#365b40;font-size:13px}.advisor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.chat-bubble{background:#edf6ed;border-radius:15px 3px 15px 15px;padding:14px 16px;font-size:14px;margin-bottom:18px}.advisor-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.advisor-fields input,.advisor-fields select{display:block;width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:#fafcf9;padding:8px 10px;margin-top:4px}.advisor-result{min-height:180px}.result-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.result-metric{background:#f3f8f1;border:1px solid var(--line);border-radius:12px;padding:10px}.result-metric small{display:block;color:var(--muted);font-size:11px}.result-metric b{font-size:17px}.result-copy{font-size:14px}.tip{border-right:3px solid #74a975;padding:7px 12px;background:#f3f8f1;border-radius:8px;font-size:13px}.advisor-error{color:var(--red);font-size:13px;margin-top:8px}.advisor h1{margin:0;font-size:clamp(24px,3vw,34px)}.advisor .intro{margin-bottom:14px}.result-detail{font-size:12px;color:var(--muted)}@media(max-width:760px){.advisor-grid{grid-template-columns:1fr}.header .local{display:none}.tab{padding:6px 9px;font-size:11px}.header{gap:8px}.brand{gap:7px}.header .mark{width:34px;height:34px}.header .brand-name{font-size:19px}.header .tag{font-size:9px}}@media(max-width:380px){.advisor-fields{grid-template-columns:1fr}.header .mark{display:none}}
+.water{margin-bottom:22px;background:linear-gradient(120deg,#fff,#f0f9ff);border-color:#cde5f3}.water .iconbox{background:#dceffc;color:#176b9a}.water-head{display:flex;align-items:start;justify-content:space-between;gap:10px}.water-head .section-head{margin-bottom:10px}.water-settings{background:#e3f2fc;color:#165f88;border-radius:10px;padding:6px 11px;font-size:12px}.water-count{display:flex;align-items:baseline;gap:7px;color:#165f88}.water-count b{font:700 26px Arial,sans-serif;direction:ltr}.water-track{height:10px;background:#d9eaf5;border-radius:20px;overflow:hidden;margin:8px 0 13px}.water-fill{height:100%;background:#258ac1;border-radius:20px;transition:width .2s}.cups{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}.cup{width:34px;height:38px;display:grid;place-items:center;background:#eaf5fc;border:1px solid #c5e0f1;color:#91b9d1;border-radius:9px}.cup.filled{background:#d5edfc;border-color:#69b2df;color:#2086c0}.water-controls{display:flex;align-items:center;gap:8px;margin-top:12px}.water-controls button{border-radius:10px;padding:7px 13px;font-size:13px;font-weight:bold}.water-plus{background:#167caf;color:white}.water-minus{background:#e1f0f9;color:#185f87}.water-minus:disabled{opacity:.5;cursor:not-allowed}.water-message{font-size:13px;color:#176b9a;margin-top:8px}.water-note{font-size:11px;color:var(--muted)}
+.cup:not(.filled) svg path:last-child{opacity:0}
+.reminders-page{padding-top:28px!important;padding-bottom:40px!important}.reminder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.reminder-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.reminder-row input[type=time]{border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:6px;color:var(--ink)}.reminder-row label{display:flex;align-items:center;gap:8px}.reminder-row input[type=checkbox]{accent-color:#187b50;width:20px;height:20px}.reminder-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.reminder-actions button,.plan-add{border-radius:10px;padding:9px 12px;background:#187b50;color:#fff;font-weight:bold;font-size:13px}.reminder-actions .secondary{background:#e6f2e7;color:#275a37}.reminder-status,.plan-note{font-size:12px;color:var(--muted);margin:9px 0}.plan-list{display:grid;gap:12px}.plan-meal{border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--paper)}.plan-meal h3{margin:0;font-size:16px}.plan-items{font-size:13px;color:var(--muted);margin:5px 0}.plan-add{margin-top:6px}.plan-add:disabled{opacity:.6;cursor:not-allowed}.reminder-popup{position:fixed;bottom:18px;left:18px;right:auto;z-index:10;background:var(--paper);color:var(--ink);border:1px solid #7bb18b;border-radius:15px;box-shadow:0 8px 30px #173a252b;padding:14px;max-width:min(360px,calc(100% - 36px));display:flex;gap:12px;align-items:start}.reminder-popup button{background:transparent;color:var(--ink);font-size:20px;line-height:1}.reminder-popup p{margin:2px 0;font-size:13px}.reminder-popup[hidden]{display:none!important}
+@media(max-width:850px){.reminder-grid{grid-template-columns:1fr}}@media(max-width:760px){.header .tabs{flex-wrap:wrap}.header .tab{flex:1 1 40%}.reminders-page{padding-top:16px!important}}
+@media(min-width:761px) and (max-width:1050px){.header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;height:auto;padding-top:10px;padding-bottom:10px}.header .local{display:none}.header .tabs{grid-column:1/-1;grid-row:2;justify-content:center}.header .language-select{grid-column:2;grid-row:1}.header .theme-toggle{grid-column:3;grid-row:1}}
+.activity-panel{margin-top:18px}.activity-list{display:grid;gap:9px;margin:12px 0}.activity-item{display:flex;align-items:start;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--paper);font-size:14px;font-weight:normal}.activity-item input{width:20px;height:20px;accent-color:#187b50;flex:none}.activity-item:has(input:checked){background:#e5f3e5;color:#27583a}.activity-select{display:block;width:min(100%,360px);margin-top:5px;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--paper);color:var(--ink)}.activity-progress{font-size:12px;color:var(--muted)}html[data-theme=dark] .activity-item:has(input:checked){background:#304c39;color:var(--ink)}
+.match-card{border:1px solid var(--line);border-radius:14px;padding:13px;margin:12px 0;background:var(--paper)}.match-card h3{margin:0;font-size:17px}.match-row{margin-top:10px}.match-row>div:first-child{display:flex;justify-content:space-between;font-size:13px}.match-values{font-size:12px;color:var(--muted)}.match-track{height:8px;border-radius:10px;background:#dce8dc;overflow:hidden;margin-top:4px}.match-track i{display:block;height:100%;border-radius:10px}.match-ok{background:#27945b}.match-warn{background:#d58a2d}
+.history-chart.all-weeks{grid-template-columns:repeat(var(--columns),minmax(95px,1fr));overflow-x:auto}
+.history-page{padding-top:28px!important;padding-bottom:40px!important}.history-actions,.history-switches{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.history-actions{margin:12px 0}.history-switches{margin:10px 0 16px}.history-switches button,.history-actions button,.history-source button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 12px;font-size:13px}.history-switches button[aria-pressed=true],.history-source button[aria-pressed=true]{background:#187b50;color:white;border-color:#187b50}.history-actions .danger-outline{color:var(--red);border-color:var(--red)}.history-chart{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:8px;align-items:end;margin:12px 0}.history-bar{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 3px;min-width:0;text-align:center}.history-bar[aria-pressed=true]{border-color:#28945d;background:#e8f5e8;color:#19372b}.history-bar-track{height:130px;display:flex;align-items:end;justify-content:center;border-bottom:1px solid var(--line);margin-bottom:5px}.history-bar-fill{width:65%;max-width:55px;background:#48a26b;border-radius:7px 7px 0 0;min-height:0}.history-bar b,.history-bar small{display:block;font-size:12px;overflow-wrap:anywhere}.history-bar small{color:var(--muted);font-size:10px}.history-detail{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px;margin:12px 0}.history-detail h3{margin:0 0 5px;font-size:16px}.comparison-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.compare-badge{font-size:12px;padding:4px 9px;border-radius:20px;background:#edf1ed;color:#425749}.compare-badge.closer{background:#dcf3df;color:#1a6135}.compare-badge.farther{background:#ffead2;color:#894414}.demo-label{background:#fff1d9;color:#815013;border:1px solid #ead2aa;padding:8px 12px;border-radius:10px;font-size:13px}.history-source{display:flex;gap:6px;margin:8px 0}.history-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.history-metrics>div{background:#eff6ee;border-radius:10px;padding:9px;font-size:12px;color:#385340}.history-metrics b{display:block;font-size:17px}.history-page .panel{margin-top:16px}html[data-theme=dark] .history-metrics>div{background:#2b4031;color:var(--ink)}html[data-theme=dark] .history-bar[aria-pressed=true]{background:#304c39;color:var(--ink)}@media(max-width:560px){.history-chart{gap:4px}.history-bar-track{height:100px}.history-bar b{font-size:10px}.history-metrics{grid-template-columns:1fr 1fr}.history-page .panel{padding:13px}}
+.language-select{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:6px 8px;font-size:12px;max-width:90px}.catalog-modes{margin-top:0}.catalog-modes .chip{border-radius:10px}.catalog-modes .chip.active{background:var(--green);color:#fff}
+@media(max-width:760px){.header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;height:auto;padding-top:10px;padding-bottom:10px}.header .brand{min-width:0}.header .tabs{grid-column:1/-1;grid-row:2}.header .language-select{grid-column:2;grid-row:1}.header .theme-toggle{grid-column:3;grid-row:1}}
+.theme-toggle{background:#edf4ed;color:var(--ink);border:1px solid var(--line);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-size:20px}.header .local{margin-inline-start:auto}.header{gap:12px}.bmi-badge{display:inline-block;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:bold}.bmi-blue{background:#dbeafe;color:#174d8a}.bmi-green{background:#dcfce7;color:#166534}.bmi-orange{background:#ffedd5;color:#9a430b}.bmi-red{background:#fee2e2;color:#a11e25}.bmi-darkred{background:#881b24;color:white}.warning-preg{border:1px solid #e49b9b;background:#fff0f0;color:#982424;padding:12px;border-radius:12px;margin:10px 0;font-weight:bold;font-size:13px}.macro-grid{display:grid;gap:10px;margin-top:10px}.macro-row{background:#f4f8f2;border:1px solid var(--line);padding:10px;border-radius:10px}.macro-row div:first-child{display:flex;justify-content:space-between;font-size:13px}.macro-bar{height:7px;background:#dce8db;border-radius:10px;margin-top:5px;overflow:hidden}.macro-bar i{display:block;height:100%;border-radius:10px}.macro-title{font-size:16px;margin:14px 0 3px}.special-note{font-size:13px;margin:10px 0;color:var(--muted)}.water-page{padding-top:28px!important;padding-bottom:40px!important}
+html[data-theme="dark"]{color-scheme:dark;--ink:#e2eee5;--muted:#adc0b2;--green:#70c991;--line:#34483b;--paper:#203127;--bg:#17231c;--red:#ff9999}
+html[data-theme="dark"] header,html[data-theme="dark"] .panel,html[data-theme="dark"] dialog,html[data-theme="dark"] .chip{background:#223329;color:var(--ink)}
+html[data-theme="dark"] .notice,html[data-theme="dark"] .advisor-notice,html[data-theme="dark"] .tabs,html[data-theme="dark"] .theme-toggle,html[data-theme="dark"] .local,html[data-theme="dark"] .iconbox,html[data-theme="dark"] .secondary{background:#2b4232;color:#cce7d1;border-color:var(--line)}
+html[data-theme="dark"] .search input,html[data-theme="dark"] .fields input,html[data-theme="dark"] .fields select,html[data-theme="dark"] .dialog-input,html[data-theme="dark"] .advisor-fields input,html[data-theme="dark"] .advisor-fields select,html[data-theme="dark"] .food,html[data-theme="dark"] .date{background:#293c30;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .food:hover,html[data-theme="dark"] .food.selected,html[data-theme="dark"] .empty,html[data-theme="dark"] .chat-bubble,html[data-theme="dark"] .result-metric,html[data-theme="dark"] .tip,html[data-theme="dark"] .macro-row{background:#2b4031;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] label,html[data-theme="dark"] .bar-head,html[data-theme="dark"] .chip,html[data-theme="dark"] .tab{color:#c5d6c8}
+html[data-theme="dark"] .primary,html[data-theme="dark"] .chip.active,html[data-theme="dark"] .tab[aria-selected="true"]{background:#237a49;color:white}
+html[data-theme="dark"] .water{background:linear-gradient(120deg,#223329,#203846);border-color:#385666}
+html[data-theme="dark"] .water-count,html[data-theme="dark"] .water-message{color:#a3d9fa}
+html[data-theme="dark"] .water .iconbox,html[data-theme="dark"] .water-settings,html[data-theme="dark"] .water-minus,html[data-theme="dark"] .cup{background:#29485c;color:#a4d8f8;border-color:#40687e}
+html[data-theme="dark"] .cup.filled{background:#286386;color:#bce7ff}
+html[data-theme="dark"] .water-track,html[data-theme="dark"] .bar-track,html[data-theme="dark"] .macro-bar{background:#354a40}
+html[data-theme="dark"] .warning-preg,html[data-theme="dark"] .reset,html[data-theme="dark"] .delete{background:#4a2727;color:#ffb5b5;border-color:#754040}
+@media(max-width:640px){.header{height:auto;min-height:65px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.header .tabs{order:3;width:100%;justify-content:center}.header .tab{flex:1}.header .local{display:none}.theme-toggle{width:36px;height:36px}.water-page{padding-top:16px!important}}
+
+/* Motion and interaction enhancements */
+@property --pct {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-shadow: 0 9px 22px rgba(24, 123, 80, .16);
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ntPulse {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.07); }
+}
+@keyframes ntShake {
+  0%, 100% { transform: translateX(0); }
+  25%, 75% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+@keyframes ntChartIn {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes ntBarIn {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes ntToast {
+  0% { opacity: 0; transform: translateY(10px); }
+  12%, 87% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+@keyframes ntReminder {
+  0% { opacity: 0; transform: translateY(10px); }
+  2.5%, 97.5% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+@keyframes ntDialogIn {
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+[role="tabpanel"]:not([hidden]) {
+  animation: fadeSlideUp .4s ease-out both;
+}
+.food, .plan-meal, .activity-item, .history-bar {
+  animation: fadeSlideUp .36s ease-out backwards;
+  animation-delay: var(--item-delay, 120ms);
+}
+:is(.foods, .plan-list, .activity-list, .history-chart) > :nth-child(1) { --item-delay: 0ms; }
+:is(.foods, .plan-list, .activity-list, .history-chart) > :nth-child(2) { --item-delay: 35ms; }
+:is(.foods, .plan-list, .activity-list, .history-chart) > :nth-child(3) { --item-delay: 70ms; }
+:is(.foods, .plan-list, .activity-list, .history-chart) > :nth-child(4) { --item-delay: 105ms; }
+:is(.foods, .plan-list, .activity-list, .history-chart) > :nth-child(5) { --item-delay: 140ms; }
+:is(.foods, .plan-list, .activity-list, .history-chart) > :nth-child(6) { --item-delay: 175ms; }
+:is(.foods, .plan-list, .activity-list, .history-chart) > :nth-child(7) { --item-delay: 210ms; }
+:is(.foods, .plan-list, .activity-list, .history-chart) > :nth-child(8) { --item-delay: 245ms; }
+button, .activity-item {
+  transition: transform .16s ease-out, background-color .2s ease,
+    border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.food, .panel, .hero, .result-metric, .macro-row, .plan-meal {
+  transition: transform .22s var(--motion-ease), box-shadow .22s var(--motion-ease),
+    background-color .2s ease, border-color .2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .food:hover, .plan-meal:hover, .result-metric:hover, .macro-row:hover,
+  .hero:hover, .panel:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--motion-shadow);
+  }
+  .tab:hover, .chip:hover, .history-switches button:hover,
+  .history-source button:hover, .activity-item:hover {
+    box-shadow: inset 0 0 0 1px rgba(24, 123, 80, .35);
+    filter: brightness(.97);
+  }
+}
+button:not(:disabled):active, .activity-item:active {
+  transform: scale(.96);
+}
+.fill, .bar-fill, .water-fill, .macro-bar i, .match-track i {
+  transition: width .65s var(--motion-ease);
+}
+.bar-fill, .macro-bar i, .match-track i {
+  transform-origin: left center;
+  animation: ntBarIn .65s var(--motion-ease) backwards;
+}
+[dir="rtl"] :is(.bar-fill, .macro-bar i, .match-track i) {
+  transform-origin: right center;
+}
+.ring { transition: --pct .65s var(--motion-ease); }
+.history-bar-fill {
+  transform-origin: center bottom;
+  animation: ntChartIn .65s var(--motion-ease) both;
+  animation-delay: var(--item-delay, 0ms);
+}
+.nt-total-pulse { animation: ntPulse .36s ease-out; }
+.nt-invalid { animation: ntShake .28s ease-in-out; }
+.toast.is-showing { animation: ntToast 2.8s ease both; }
+.reminder-popup.is-showing { animation: ntReminder 12s ease both; }
+dialog[open] { animation: ntDialogIn .24s var(--motion-ease) both; }
+@supports (transition-behavior: allow-discrete) {
+  dialog {
+    opacity: 0;
+    transform: translateY(6px) scale(.98);
+    transition: opacity .22s ease, transform .22s var(--motion-ease),
+      display .22s allow-discrete, overlay .22s allow-discrete;
+  }
+  dialog[open] {
+    animation: none;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  @starting-style {
+    dialog[open] { opacity: 0; transform: translateY(6px) scale(.98); }
+  }
+}
+body.nt-theme-changing :is(header, .panel, .notice, .tabs, .theme-toggle,
+  .food, .chip, .tab, .water, .date, .empty, .macro-row, .activity-item,
+  input, select, dialog, .advisor-notice, .result-metric) {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease,
+    box-shadow .25s ease;
+}
+body.nt-theme-changing {
+  transition: background-color .25s ease, color .25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  button:not(:disabled):active, .activity-item:active,
+  .food:hover, .plan-meal:hover, .result-metric:hover, .macro-row:hover,
+  .hero:hover, .panel:hover { transform: none; }
+  .toast.is-showing, .reminder-popup.is-showing {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* Local data controls */
+.data-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+.data-actions button {
+  padding:8px 13px; border:1px solid var(--line); border-radius:10px;
+  background:var(--paper); color:var(--ink); font-size:13px;
+}
+.data-actions .data-reset { color:var(--red); border-color:var(--red); }
+.data-actions button:hover { box-shadow:0 3px 10px rgba(24,123,80,.14); }
+</style>
+</head>
+<body>
+<header><div class="wrap header"><div class="brand"><div class="mark" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 32 32" fill="none"><path d="M6 19C5 10 15 5 26 5c0 11-5 19-15 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 27c3-9 8-13 15-17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><div class="brand-name">NutriTrack</div><div class="tag">دليلك للسعرات المصرية</div></div></div><nav class="tabs" role="tablist" aria-label="أقسام التطبيق"><button class="tab" id="dailyTab" role="tab" aria-selected="true" aria-controls="dailyPage">الرئيسية / السعرات</button><button class="tab" id="advisorTab" role="tab" aria-selected="false" aria-controls="advisorPage" tabindex="-1">المستشار الذكي</button><button class="tab" id="waterTab" role="tab" aria-selected="false" aria-controls="waterPage" tabindex="-1">المياه</button><button class="tab" id="remindersTab" role="tab" aria-selected="false" aria-controls="remindersPage" tabindex="-1">التنبيهات والخطة</button><button class="tab" id="historyTab" role="tab" aria-selected="false" aria-controls="historyPage" tabindex="-1">التاريخ والمقارنات</button></nav><div class="local"><i class="dot"></i> محفوظ محلياً</div><select class="language-select" id="languageSelect" aria-label="اللغة" data-no-translate><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select><button class="theme-toggle" id="themeToggle" aria-label="تفعيل الوضع الليلي" title="تبديل الوضع الليلي">☾</button></div></header>
+<div class="notice"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/></svg><b>للدراسة فقط، استشر متخصصاً (For study only, ask a professional)</b></div>
+<main class="wrap" id="dailyPage" role="tabpanel" aria-labelledby="dailyTab"><div class="intro"><div><div class="eyebrow">متابعة التغذية اليومية</div><h1>NutriTrack - دليلك للسعرات المصرية</h1><p>سجّل وجباتك وتابع سعراتك اليومية بسهولة.</p></div><div class="date" id="date"></div></div>
+<section class="hero" aria-label="الهدف اليومي"><div class="hero-main"><div class="hero-top"><h2>الهدف اليومي</h2><button class="ghost" id="goalBtn">تعديل الهدف</button></div><div class="metrics"><div class="metric"><small>المستهلك اليوم</small><strong id="consumed">0</strong><span class="unit">سعرة</span></div><div class="metric"><small id="remainingLabel">المتبقي</small><strong id="remaining">2,000</strong><span class="unit">سعرة</span></div></div><div class="track" role="progressbar" aria-label="تقدم الهدف" aria-valuemin="0" id="progress"><div class="fill" id="fill" style="width:0%"></div></div><div class="progress-label"><span id="status">ضمن الهدف</span><span id="goalText">الهدف 2,000 سعرة</span></div></div><div class="ring" id="ring" style="--pct:0%"><span id="percent">0%</span></div></section>
+<div id="waterHome"><section id="waterCard" class="panel water" aria-label="عداد المياه اليومي">
+<div class="water-head"><div class="section-head"><div class="iconbox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/><path d="M8 15c0 2 1 3 3 4"/></svg></div><div><h2>عدّاد المياه اليومي</h2><p>Daily Water Tracker · الكوب ≈ 250 مل</p></div></div><button class="water-settings" id="waterGoalBtn">تعديل الهدف</button></div>
+<div class="water-count"><b id="waterCount" dir="ltr">0 / 8</b><span>أكواب</span></div>
+<div class="water-track" id="waterProgress" role="progressbar" aria-label="تقدم شرب المياه" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div class="water-fill" id="waterFill" style="width:0%"></div></div>
+<div id="cups" class="cups" aria-label="اختر عدد الأكواب"></div>
+<div class="water-controls"><button class="water-plus" id="waterPlus">＋ إضافة كوب</button><button class="water-minus" id="waterMinus">− إزالة كوب</button></div>
+<div class="water-message" id="waterMessage" role="status"></div>
+<div class="water-note">الهدف الافتراضي 8 أكواب ≈ 2 لتر. تختلف احتياجات السوائل من شخص لآخر.</div>
+</section></div>
+<div class="layout"><section class="panel"><div class="section-head"><div class="iconbox"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3v6a3 3 0 0 0 6 0V3M8 3v18M19 21V3c-4 3-5 8-5 12h5"/></svg></div><div><h2>إضافة وجبة</h2><p>اختر صنفاً من الأطعمة المصرية</p></div></div>
+<div class="chips catalog-modes" aria-label="طريقة القياس"><button type="button" class="chip active" data-mode="per100" aria-pressed="true">لكل 100 جم / مل</button><button type="button" class="chip" data-mode="portions" aria-pressed="false">الحصص المصرية</button></div>
+<div class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="ابحث عن طعام مثل فول أو كشري" aria-label="البحث عن طعام"></div>
+<div class="chips" id="chips" aria-label="تصنيفات الطعام"></div><div class="foods" id="foods"></div>
+<form class="add-form" id="addForm"><div class="selected-name" id="selectedName">اختر صنفاً لإضافته</div><div class="fields"><label><span id="qtyLabel">الكمية بالجرام</span><input id="qty" type="number" min="0.01" max="5000" step="any" value="100" required></label><label>نوع الوجبة<select id="meal"><option value="فطار">فطار</option><option value="غداء">غداء</option><option value="عشاء">عشاء</option><option value="سناك">سناك</option></select></label></div><div class="selected-name" id="caloriePreview" aria-live="polite"></div><div class="error" id="error" role="alert"></div><button class="primary" id="addBtn" disabled>＋ أضف إلى سجل اليوم</button></form></section>
+<aside class="side"><section class="panel"><div class="section-head"><div class="iconbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6m-6 4h6m-6 4h4"/></svg></div><div><h2>سجل اليوم</h2><p id="entryCount">وجباتك المسجلة اليوم</p></div></div><div id="log" class="log-list"></div><button id="archiveDay" class="secondary" disabled>حفظ اليوم وإغلاقه</button><p class="plan-note">حفظ اليوم وإغلاقه يحفظ الملخص ويفتح سجلاً جديداً للتاريخ نفسه.</p><button id="reset" class="reset">إعادة ضبط اليوم · Reset Day</button></section>
+<section class="panel"><div class="section-head"><div class="iconbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h17M7 16v-5m5 5V5m5 11V8"/></svg></div><div><h2>توزيع السعرات</h2><p>حسب نوع الوجبة اليوم</p></div></div><div id="bars" class="bars"></div></section></aside></div>
+<section class="panel history"><div class="section-head"><div class="iconbox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18"/></svg></div><div><h2>سجل الأيام السابقة</h2><p>ملخص الأيام المحفوظة على هذا المتصفح</p></div></div><div id="history"></div></section>
+<div class="footer">NutriTrack · القيم تقديرية وقد تختلف حسب طريقة التحضير.</div></main>
+<section class="wrap reminders-page" id="remindersPage" role="tabpanel" aria-labelledby="remindersTab" hidden>
+<div class="intro"><div><div class="eyebrow">تنظيم يومك</div><h1>التنبيهات ومقترحات اليوم</h1><p>اضبط مواعيد وجباتك واستعرض أفكاراً متنوعة لليوم.</p></div></div>
+<div class="advisor-notice">للدراسة والتقدير فقط (For study only, ask a professional)</div>
+<div class="reminder-grid">
+<section class="panel"><div class="section-head"><div class="iconbox">◷</div><div><h2>مواعيد الوجبات والتنبيهات</h2><p>المواعيد حسب توقيت جهازك</p></div></div>
+<div id="reminderRows"></div>
+<div class="reminder-actions"><button id="enableNotifications">تفعيل إشعارات المتصفح</button><button class="secondary" id="testNotification">اختبار التنبيه الآن</button></div>
+<p class="reminder-status" id="notificationStatus" role="status"></p>
+<p class="reminder-status">تعمل التنبيهات أثناء فتح التطبيق. قد يؤخر المتصفح التنبيهات في الخلفية. يظهر تنبيه داخل التطبيق حتى عند حظر إشعارات المتصفح.</p>
+</section>
+<section class="panel"><div class="section-head"><div class="iconbox">✦</div><div><h2>اقتراح أكل اليوم</h2><p>أفكار من قاعدة الأطعمة المحلية</p></div></div>
+<button class="water-settings" id="shufflePlan">تغيير الخطة</button>
+<p class="plan-note" id="planNote"></p><div id="planMatch" hidden></div><div class="plan-list" id="planList"></div>
+</section>
+</div></section>
+<div class="reminder-popup" id="reminderPopup" role="alert" hidden><div><b id="popupTitle"></b><p id="popupBody"></p></div><button id="closeReminder" aria-label="إغلاق التنبيه">×</button></div>
+
+<section class="wrap history-page" id="historyPage" role="tabpanel" aria-labelledby="historyTab" hidden>
+<div class="intro"><div><div class="eyebrow">متابعة السجل</div><h1>سجل التاريخ والمقارنات</h1><p>استعرض ملخصات أيامك وقارن الفترات المسجلة.</p></div></div>
+<section class="panel"><div class="section-head"><div class="iconbox">▥</div><div><h2>مقارنة التقدم</h2><p>اختر الفترة والمقياس لعرض البيانات.</p></div></div>
+<div class="history-switches" aria-label="فترة المقارنة"><button data-view="weekly" aria-pressed="true">أسبوعي (آخر 4 أسابيع)</button><button data-view="monthly" aria-pressed="false">شهري (آخر الشهور)</button></div>
+<div class="history-source" id="historySource" hidden><button data-source="real" aria-pressed="true">سجلي الفعلي</button><button data-source="demo" aria-pressed="false">بيانات تجريبية</button></div>
+<div class="demo-label" id="demoLabel" hidden>بيانات تجريبية مختلقة للعرض فقط، منفصلة عن سجلك الفعلي.</div>
+<div class="history-switches" aria-label="مقياس الرسم"><button data-metric="avg" aria-pressed="true">متوسط السعرات اليومي</button><button data-metric="total" aria-pressed="false">إجمالي السعرات</button><button data-metric="days" aria-pressed="false">الأيام المسجلة</button></div>
+<button class="water-settings" id="toggleAllWeeks" hidden>عرض كل الأسابيع</button>
+<p class="plan-note">يحسب المتوسط من الأيام التي تحتوي على وجبات مسجلة. تشمل الأيام المسجلة أيام الوجبات أو المياه. قد تكون الفترة الحالية غير مكتملة.</p>
+<div id="historyChart" class="history-chart" aria-label="رسم المقارنة"></div>
+<div id="historyDetail" class="history-detail" aria-live="polite"></div>
+<div id="historyComparisons"></div>
+</section>
+<section class="panel">
+<div class="section-head"><div class="iconbox" aria-hidden="true">⇩</div>
+<div><h2>إدارة البيانات المحلية</h2><p>صدّر نسخة من بيانات NutriTrack أو أعد ضبطها.</p></div></div>
+<div class="data-actions">
+<button type="button" id="exportAppData">تصدير البيانات (JSON)</button>
+<button type="button" class="data-reset" id="resetAppData">إعادة ضبط كل البيانات</button>
+</div></section>
+<section class="panel"><div class="section-head"><div class="iconbox">⋯</div><div><h2>إدارة سجل المقارنات</h2><p>البيانات محفوظة في هذا المتصفح.</p></div></div>
+<div class="history-actions"><button id="loadDemo">تحميل بيانات تجريبية للعرض</button><button id="clearHistory" class="danger-outline">مسح سجل التاريخ</button></div>
+<p class="plan-note">البيانات التجريبية منفصلة ولا تستبدل سجلات وجباتك.</p></section>
+</section>
+<dialog id="resetAppDialog" aria-labelledby="resetAppTitle">
+<h2 id="resetAppTitle">إعادة ضبط كل البيانات؟</h2>
+<p>سيتم حذف جميع بيانات NutriTrack المحفوظة في هذا المتصفح، بما فيها الوجبات والمياه والأهداف والتفضيلات. لا يمكن التراجع عن ذلك.</p>
+<div class="dialog-actions">
+<button type="button" class="primary danger" id="confirmResetApp">حذف كل بيانات التطبيق</button>
+<button type="button" class="secondary" data-close="resetAppDialog">إلغاء</button>
+</div></dialog>
+<dialog id="clearHistoryDialog"><h2>مسح سجل التاريخ؟</h2><p>سيتم مسح ملخصات المقارنة والبيانات التجريبية. تبقى سجلات الوجبات والهدف الحالي محفوظة. ستُنشأ ملخصات جديدة عند التحديثات القادمة.</p><div class="dialog-actions"><button class="primary danger" id="confirmClearHistory">مسح سجل التاريخ</button><button class="secondary" data-close="clearHistoryDialog">إلغاء</button></div></dialog>
+
+<section class="wrap water-page" id="waterPage" role="tabpanel" aria-labelledby="waterTab" hidden><div id="waterSlot"></div></section>
+<section class="wrap advisor" id="advisorPage" role="tabpanel" aria-labelledby="advisorTab" hidden>
+<div class="intro"><div><div class="eyebrow">دليل التغذية المحلي</div><h1>المستشار الذكي</h1><div class="tag" lang="en">Smart Nutrition Advisor</div></div></div>
+<div class="advisor-notice">للدراسة والتقدير فقط، لا يغني عن استشارة طبيب أو أخصائي تغذية (For study only, ask a professional)</div>
+<div class="advisor-grid"><section class="panel"><div class="section-head"><div class="iconbox">✦</div><div><h2>المستشار الذكي</h2><p>دليل تفاعلي للتغذية</p></div></div>
+<div class="chat-bubble">أهلاً! أقدر أساعدك في فهم تقديرات التغذية للبالغين. أدخل بياناتك للحصول على تقدير تعليمي. تبقى بيانات النموذج في هذه الصفحة.</div>
+<form id="advisorForm" novalidate><div class="advisor-fields">
+<label>الوزن بالكيلوجرام<input id="advWeight" type="number" min="20" max="300" step="any" placeholder="كجم" required></label>
+<label>الطول بالسنتيمتر<input id="advHeight" type="number" min="100" max="250" step="any" placeholder="سم" required></label>
+<label>العمر<input id="advAge" type="number" min="10" max="100" step="1" placeholder="سنة" required></label>
+<label>النوع<select id="advSex" required><option value="">اختر النوع</option><option value="male">ذكر</option><option value="female">أنثى</option></select></label>
+<label>مستوى النشاط<select id="advActivity" required><option value="">اختر النشاط</option><option value="1.2">قليل الحركة</option><option value="1.375">نشاط خفيف</option><option value="1.55">نشاط متوسط</option><option value="1.725">نشاط عالي</option></select></label>
+<label>الهدف<select id="advGoal" required><option value="">اختر الهدف</option><option value="lose">إنقاص الوزن</option><option value="maintain">تثبيت الوزن</option><option value="gain">زيادة الوزن</option></select></label>
+<label>الحالة الخاصة<select id="advSpecial"><option value="normal">لا يوجد</option><option value="athlete">رياضي</option><option value="senior">كبار السن 60+</option><option value="pregnancy">حمل</option></select></label>
+</div><div id="pregWarning" class="warning-preg" role="alert" hidden>للدراسة والتقدير فقط — حالات الحمل تتطلب متابعة مباشرة مع طبيب مختص.</div><div class="advisor-error" id="advError" role="alert"></div><button class="primary" type="submit">عرض التقدير</button></form></section>
+<section class="panel advisor-result" aria-live="polite"><div class="section-head"><div class="iconbox">✦</div><div><h2>رد المستشار</h2><p>تقدير تعليمي للبالغين</p></div></div><div id="advResult" class="chat-bubble">ستظهر النتيجة هنا بعد إكمال البيانات.</div><button id="applyGoal" class="primary" hidden>تعيين هذا الرقم كهدفي اليومي</button></section></div>
+<section class="panel activity-panel" id="advisorMealPlan"><div class="section-head"><div class="iconbox">✦</div><div><h2>اقتراح أكل اليوم</h2><p>أفكار من قاعدة الأطعمة المحلية</p></div></div>
+<button class="water-settings" id="advisorShufflePlan">تغيير الخطة</button><p class="plan-note" id="advisorPlanNote"></p><div id="advisorPlanMatch" hidden></div><div class="plan-list" id="advisorPlanList"></div></section>
+<section class="panel activity-panel"><div class="section-head"><div class="iconbox">✓</div><div><h2>اقتراح نشاط</h2><p>قائمة نشاط اليوم</p></div></div>
+<label>مستوى النشاط<select class="activity-select" id="activityLevelSelect"><option value="1.2">قليل الحركة</option><option value="1.375">نشاط خفيف</option><option value="1.55">نشاط متوسط</option><option value="1.725">نشاط عالي</option></select></label>
+<p class="activity-progress" id="activityProgress" role="status"></p><div class="activity-list" id="activityList"></div>
+<p class="plan-note">اختر ما يناسب قدرتك وخذ فترات راحة. توقف إذا شعرت بألم أو دوار.</p>
+<button class="water-settings" id="activityWater" hidden>إضافة كوبين إلى عداد المياه</button>
+<p class="plan-note" id="activityWaterNote" hidden>استخدم زر المياه فقط إذا شربت الكوبين بالفعل.</p>
+</section>
+
+</section>
+<dialog id="goalDialog"><form id="goalForm"><h2>تعديل الهدف اليومي</h2><p>أدخل عدد السعرات المستهدف يومياً.</p><label>السعرات اليومية<input class="dialog-input" id="goalInput" type="number" min="1" max="20000" step="1" required></label><div class="dialog-actions"><button class="primary">حفظ الهدف</button><button type="button" class="secondary" data-close="goalDialog">إلغاء</button></div></form></dialog>
+<dialog id="resetDialog"><h2>إعادة ضبط اليوم؟</h2><p>سيتم حذف جميع وجبات اليوم وإعادة عدّاد المياه إلى صفر. ستبقى الأيام السابقة والأهداف محفوظة.</p><div class="dialog-actions"><button class="primary danger" id="confirmReset">إعادة ضبط اليوم</button><button class="secondary" data-close="resetDialog">إلغاء</button></div></dialog>
+<dialog id="waterDialog"><form id="waterGoalForm"><h2>هدف المياه اليومي</h2><p>اختر عدد الأكواب من 1 إلى 20.</p><label>عدد الأكواب<input class="dialog-input" id="waterGoalInput" type="number" min="1" max="20" step="1" required></label><div class="dialog-actions"><button class="primary">حفظ الهدف</button><button type="button" class="secondary" data-close="waterDialog">إلغاء</button></div></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+const dictionary=new Map();
+function registerWords(rows){rows.forEach(([ar,en,fr])=>dictionary.set(ar,[en,fr]))}
+registerWords([
+ ['إدارة البيانات المحلية','Local data management','Gestion des données locales'],
+ ['صدّر نسخة من بيانات NutriTrack أو أعد ضبطها.','Export a copy of your NutriTrack data or reset it.','Exportez une copie de vos données NutriTrack ou réinitialisez-les.'],
+ ['تصدير البيانات (JSON)','Export Data (JSON)','Exporter les données (JSON)'],
+ ['إعادة ضبط كل البيانات','Reset All Data','Réinitialiser toutes les données'],
+ ['إعادة ضبط كل البيانات؟','Reset all data?','Réinitialiser toutes les données ?'],
+ ['سيتم حذف جميع بيانات NutriTrack المحفوظة في هذا المتصفح، بما فيها الوجبات والمياه والأهداف والتفضيلات. لا يمكن التراجع عن ذلك.','All NutriTrack data saved in this browser will be deleted, including meals, water, goals and preferences. This cannot be undone.','Toutes les données NutriTrack enregistrées dans ce navigateur seront supprimées, y compris les repas, l’eau, les objectifs et les préférences. Cette action est irréversible.'],
+ ['حذف كل بيانات التطبيق','Delete all app data','Supprimer toutes les données de l’application'],
+ ['تعذر تصدير البيانات','Unable to export data','Impossible d’exporter les données'],
+ ['تعذر حذف البيانات المحلية','Unable to delete local data','Impossible de supprimer les données locales'],
+ ['تم إرسال تنبيه الاختبار','Test notification sent','Notification de test envoyée']
+]);
+registerWords([
+['NutriTrack - دليلك للسعرات المصرية','NutriTrack - Your Egyptian calorie guide','NutriTrack - Votre guide des calories égyptiennes'],
+['دليلك للسعرات المصرية','Your Egyptian calorie guide','Votre guide des calories égyptiennes'],
+['للدراسة فقط، استشر متخصصاً (For study only, ask a professional)','For study only, ask a professional','Pour étude uniquement, consultez un professionnel'],
+['للدراسة والتقدير فقط، لا يغني عن استشارة طبيب أو أخصائي تغذية (For study only, ask a professional)','For study and estimation only. Consult a doctor or dietitian.','Étude et estimation uniquement. Consultez un médecin ou un diététicien.'],
+['الرئيسية / السعرات','Home / Calories','Accueil / Calories'],['المستشار الذكي','Smart Advisor','Conseiller intelligent'],['المياه','Water','Eau'],
+['محفوظ محلياً','Saved locally','Enregistré localement'],['تعذر الحفظ المحلي','Local saving unavailable','Enregistrement local indisponible'],
+['متابعة التغذية اليومية','Daily nutrition tracking','Suivi nutritionnel quotidien'],
+['سجّل وجباتك وتابع سعراتك اليومية بسهولة.','Log meals and track daily calories easily.','Notez vos repas et suivez vos calories facilement.'],
+['الهدف اليومي','Daily goal','Objectif quotidien'],['تعديل الهدف','Edit goal','Modifier l’objectif'],
+['المستهلك اليوم','Consumed today','Consommé aujourd’hui'],['المتبقي','Remaining','Restant'],['تجاوز الهدف','Over goal','Au-dessus de l’objectif'],
+['ضمن الهدف','Within goal','Dans l’objectif'],['تجاوزت الهدف','Goal exceeded','Objectif dépassé'],['تم بلوغ الهدف','Goal reached','Objectif atteint'],
+['الهدف','Goal','Objectif'],['سعرة','kcal','kcal'],['سعرات','calories','calories'],['تقدم الهدف','Goal progress','Progression de l’objectif'],
+['إضافة وجبة','Add a meal','Ajouter un repas'],['اختر صنفاً من الأطعمة المصرية','Choose a food','Choisissez un aliment'],
+['لكل 100 جم / مل','Per 100 g / ml','Pour 100 g / ml'],['الحصص المصرية','Egyptian portions','Portions égyptiennes'],
+['طريقة القياس','Measurement method','Mode de mesure'],['ابحث عن طعام مثل فول أو كشري','Search foods, e.g. fava beans or koshari','Chercher un aliment, ex. fèves ou koshari'],
+['البحث عن طعام','Food search','Recherche d’aliments'],['تصنيفات الطعام','Food categories','Catégories d’aliments'],
+['الكل','All','Tout'],['إفطار','Breakfast','Petit-déjeuner'],['غداء','Lunch','Déjeuner'],['حلويات وتسالي','Sweets & snacks','Desserts et en-cas'],
+['فطار','Breakfast','Petit-déjeuner'],['عشاء','Dinner','Dîner'],['سناك','Snack','En-cas'],
+['اختر صنفاً لإضافته','Select a food to add','Sélectionnez un aliment'],
+['المختار','Selected','Sélectionné'],['عدد الحصص','Number of servings','Nombre de portions'],
+['الكمية بالجرام','Amount in grams','Quantité en grammes'],['الكمية بالملليلتر','Amount in millilitres','Quantité en millilitres'],
+['نوع الوجبة','Meal type','Type de repas'],['السعرات المقدرة','Estimated calories','Calories estimées'],
+['＋ أضف إلى سجل اليوم','＋ Add to today’s log','＋ Ajouter au journal du jour'],
+['لا توجد نتائج مطابقة.','No matching foods.','Aucun aliment correspondant.'],
+['أدخل كمية أكبر من صفر ولا تتجاوز 5000 جم أو مل.','Enter an amount above zero and up to 5000 g or ml.','Saisissez une quantité supérieure à zéro et au plus 5000 g ou ml.'],
+['أدخل عدد حصص أكبر من صفر ولا يتجاوز 50.','Enter servings above zero and up to 50.','Saisissez un nombre de portions supérieur à zéro et au plus 50.'],
+['أدخل عدد حصص أكبر من صفر ولا يتجاوز 50.','Enter servings above zero and up to 50.','Saisissez un nombre de portions supérieur à zéro et au plus 50.'],
+['تمت إضافة الوجبة إلى سجل اليوم','Meal added to today’s log','Repas ajouté au journal du jour'],
+['تم حذف الوجبة','Meal deleted','Repas supprimé'],['حذف','Delete','Supprimer'],
+['سجل اليوم','Today’s log','Journal du jour'],['وجباتك المسجلة اليوم','Meals logged today','Repas notés aujourd’hui'],
+['وجبة مسجلة','meals logged','repas enregistrés'],['وجبة','meal','repas'],['حصة','serving','portion'],
+['لم تسجل أي وجبة اليوم بعد.','No meals logged yet today.','Aucun repas enregistré aujourd’hui.'],
+['إعادة ضبط اليوم · Reset Day','Reset day','Réinitialiser le jour'],['إعادة ضبط اليوم؟','Reset today?','Réinitialiser aujourd’hui ?'],
+['سيتم حذف جميع وجبات اليوم وإعادة عدّاد المياه إلى صفر. ستبقى الأيام السابقة والأهداف محفوظة.','Today’s meals and water count will be cleared. Previous days and goals are kept.','Les repas et le compteur d’eau du jour seront effacés. Les jours précédents et les objectifs sont conservés.'],
+['إعادة ضبط اليوم','Reset day','Réinitialiser le jour'],['تمت إعادة ضبط اليوم','Day reset','Jour réinitialisé'],
+['توزيع السعرات','Calorie breakdown','Répartition des calories'],['حسب نوع الوجبة اليوم','By meal type today','Par type de repas aujourd’hui'],
+['سجل الأيام السابقة','Previous days','Jours précédents'],['ملخص الأيام المحفوظة على هذا المتصفح','Summaries saved in this browser','Résumés enregistrés dans ce navigateur'],
+['ستظهر ملخصات الأيام السابقة هنا عند تسجيل وجبات جديدة.','Previous daily summaries will appear here.','Les résumés des jours précédents apparaîtront ici.'],
+['القيم تقديرية وقد تختلف حسب طريقة التحضير.','Values are estimates and vary with preparation.','Les valeurs sont estimatives et varient selon la préparation.'],
+['تعديل الهدف اليومي','Edit daily goal','Modifier l’objectif quotidien'],['أدخل عدد السعرات المستهدف يومياً.','Enter your daily calorie goal.','Saisissez votre objectif calorique quotidien.'],
+['السعرات اليومية','Daily calories','Calories quotidiennes'],['حفظ الهدف','Save goal','Enregistrer l’objectif'],['إلغاء','Cancel','Annuler'],['تم حفظ الهدف','Goal saved','Objectif enregistré'],
+['عداد المياه اليومي','Daily water tracker','Suivi quotidien de l’eau'],['عدّاد المياه اليومي','Daily Water Tracker','Suivi quotidien de l’eau'],
+['الكوب ≈ 250 مل','Cup ≈ 250 ml','Verre ≈ 250 ml'],['تعديل الهدف','Edit goal','Modifier l’objectif'],
+['أكواب','cups','verres'],['تقدم شرب المياه','Water progress','Progression de l’eau'],['اختر عدد الأكواب','Choose cup count','Choisir le nombre de verres'],
+['إضافة كوب','Add a cup','Ajouter un verre'],['إزالة كوب','Remove a cup','Retirer un verre'],
+['ممتاز! وصلت لهدفك اليومي من المياه.','You reached your daily water goal!','Vous avez atteint votre objectif d’eau !'],
+['الهدف الافتراضي 8 أكواب ≈ 2 لتر. تختلف احتياجات السوائل من شخص لآخر.','Default goal: 8 cups ≈ 2 litres. Fluid needs vary by person.','Objectif par défaut : 8 verres ≈ 2 litres. Les besoins varient selon la personne.'],
+['هدف المياه اليومي','Daily water goal','Objectif d’eau quotidien'],['اختر عدد الأكواب من 1 إلى 20.','Choose 1 to 20 cups.','Choisissez de 1 à 20 verres.'],
+['عدد الأكواب','Number of cups','Nombre de verres'],['تم حفظ هدف المياه','Water goal saved','Objectif d’eau enregistré'],['تعيين العدد إلى','Set count to','Fixer le nombre à'],['كوب','cup','verre'],
+['دليل التغذية المحلي','Local nutrition guide','Guide nutritionnel local'],['دليل تفاعلي للتغذية','Interactive nutrition guide','Guide nutritionnel interactif'],
+['أهلاً! أقدر أساعدك في فهم تقديرات التغذية للبالغين. أدخل بياناتك للحصول على تقدير تعليمي. تبقى بيانات النموذج في هذه الصفحة.','Welcome! I can explain educational nutrition estimates for adults. Enter your details to get an estimate. Your inputs stay on this page.','Bienvenue ! Je présente des estimations nutritionnelles pour adultes. Saisissez vos données pour une estimation pédagogique. Elles restent sur cette page.'],
+['الوزن بالكيلوجرام','Weight in kg','Poids en kg'],['الطول بالسنتيمتر','Height in cm','Taille en cm'],['العمر','Age','Âge'],
+['كجم','kg','kg'],['سم','cm','cm'],['سنة','year','an'],['النوع','Sex','Sexe'],['اختر النوع','Select sex','Choisir le sexe'],['ذكر','Male','Masculin'],['أنثى','Female','Féminin'],
+['مستوى النشاط','Activity level','Niveau d’activité'],['اختر النشاط','Select activity','Choisir l’activité'],['قليل الحركة','Sedentary','Sédentaire'],
+['نشاط خفيف','Light activity','Activité légère'],['نشاط متوسط','Moderate activity','Activité modérée'],['نشاط عالي','High activity','Activité élevée'],
+['اختر الهدف','Select a goal','Choisir un objectif'],['إنقاص الوزن','Weight loss','Perte de poids'],['تثبيت الوزن','Maintain weight','Maintien du poids'],['زيادة الوزن','Weight gain','Prise de poids'],
+['الحالة الخاصة','Special case','Situation particulière'],['لا يوجد','None','Aucune'],['رياضي','Athlete','Sportif'],['كبار السن 60+','Seniors 60+','Seniors 60+'],['حمل','Pregnancy','Grossesse'],
+['للدراسة والتقدير فقط — حالات الحمل تتطلب متابعة مباشرة مع طبيب مختص.','For study and estimation only — pregnancy requires direct care from a specialist.','Étude et estimation uniquement — la grossesse nécessite un suivi médical spécialisé.'],
+['عرض التقدير','Show estimate','Afficher l’estimation'],['رد المستشار','Advisor response','Réponse du conseiller'],['تقدير تعليمي للبالغين','Educational adult estimate','Estimation pédagogique pour adultes'],
+['ستظهر النتيجة هنا بعد إكمال البيانات.','The result will appear here after completing the form.','Le résultat apparaîtra après avoir rempli le formulaire.'],
+['تعيين هذا الرقم كهدفي اليومي','Set as my daily goal','Définir comme objectif quotidien'],['تم تحديث هدفك اليومي','Daily goal updated','Objectif quotidien mis à jour'],
+['أكمل جميع الحقول بقيم صحيحة. الوزن من 20 إلى 300 كجم، والطول من 100 إلى 250 سم، والعمر من 10 إلى 100 سنة.','Complete all fields with valid values. Weight 20–300 kg, height 100–250 cm, age 10–100 years.','Remplissez tous les champs avec des valeurs valides. Poids 20–300 kg, taille 100–250 cm, âge 10–100 ans.'],
+['خيار كبار السن مخصص للأعمار من 60 عاماً فأكثر.','The seniors option is for ages 60 and over.','Cette option est réservée aux personnes de 60 ans et plus.'],
+['احتياجات الجسم أثناء النمو تختلف من شخص لآخر. لا يقدم المستشار تقديرات للوزن أو السعرات لمن هم دون 18 عاماً. تحدث مع ولي أمر أو طبيب أو أخصائي تغذية عن احتياجاتك. تناول وجبات متنوعة ومنتظمة.','Needs vary during growth. This advisor does not estimate weight or calories for people under 18. Talk with a trusted adult or health professional about your needs. Eat regular, varied meals.','Les besoins varient pendant la croissance. Le conseiller ne calcule pas de poids ni de calories avant 18 ans. Parlez de vos besoins à un adulte de confiance ou à un professionnel. Prenez des repas variés et réguliers.'],
+['في الحمل تتغير الاحتياجات حسب مرحلة الحمل والحالة الصحية. لا يحسب التطبيق عجزاً للسعرات أو هدفاً للوزن في هذه الحالة. حددي احتياجاتك مع طبيبك أو أخصائي التغذية.','Pregnancy needs vary by stage and health. This app does not calculate a calorie deficit or weight goal in this case. Discuss your needs with your doctor or dietitian.','Les besoins varient selon le stade de grossesse et la santé. L’application ne calcule pas de déficit ni d’objectif de poids dans ce cas. Consultez votre médecin ou diététicien.'],
+['أهلاً! إليك تقديراً تعليمياً بناءً على بياناتك.','Here is an educational estimate based on your inputs.','Voici une estimation pédagogique fondée sur vos données.'],
+['مؤشر كتلة الجسم','Body mass index','Indice de masse corporelle'],['نحافة','Underweight','Insuffisance pondérale'],['وزن طبيعي','Normal weight','Poids normal'],
+['زيادة وزن','Overweight','Surpoids'],['سمنة درجة أولى','Obesity class I','Obésité de classe I'],['سمنة درجة ثانية','Obesity class II','Obésité de classe II'],['سمنة مفرطة','Obesity class III','Obésité de classe III'],
+['النطاق المرجعي للوزن','Reference weight range','Plage de poids de référence'],['كجم وفق مؤشر الكتلة','kg by BMI','kg selon l’IMC'],
+['السعرات اليومية المقدرة لهدفك','Estimated daily calories for your goal','Calories quotidiennes estimées pour votre objectif'],
+['سعرة / يوم','kcal / day','kcal / jour'],['الأيض الأساسي BMR','Basal metabolic rate (BMR)','Métabolisme de base (BMR)'],
+['الاحتياج اليومي قبل تعديل الهدف (TDEE)','Daily expenditure before goal adjustment (TDEE)','Dépense quotidienne avant ajustement (TDEE)'],
+['تعتمد الحسابات على معادلة Mifflin–St Jeor. مؤشر الكتلة تقدير عام ولا يحدد الوزن المناسب لكل شخص. ناقش أهدافك مع مختص، خصوصاً أثناء الحمل أو الرضاعة أو عند وجود حالة صحية.','Calculations use Mifflin–St Jeor. BMI is a general estimate and does not determine an ideal weight for everyone. Discuss goals with a professional, especially during pregnancy, breastfeeding or a medical condition.','Calculs selon Mifflin–St Jeor. L’IMC est une estimation générale et ne définit pas un poids idéal pour chacun. Discutez de vos objectifs avec un professionnel, notamment pendant la grossesse, l’allaitement ou en cas de maladie.'],
+['اقتراح للوجبات المصرية: نوّع وجباتك بالفول أو البيض أو الدجاج المشوي مع الخضار والخبز البلدي حسب احتياجاتك.','Egyptian meal idea: vary meals with fava beans, eggs or grilled chicken, vegetables and baladi bread according to your needs.','Idée de repas égyptien : alternez fèves, œufs ou poulet grillé avec légumes et pain baladi selon vos besoins.'],
+['توزيع الماكروز اليومي','Daily macro breakdown','Répartition quotidienne des macronutriments'],
+['تقدير توضيحي حسب هدفك اليومي المحفوظ','Illustrative estimate based on your saved daily goal','Estimation indicative selon votre objectif quotidien enregistré'],
+['البروتين','Protein','Protéines'],['الكربوهيدرات','Carbohydrates','Glucides'],['الدهون','Fats','Lipides'],['جم','g','g'],['مل','ml','ml'],
+['للرياضيين قد تزيد الحاجة للسوائل مع التعرق والحرارة. إذا كان ذلك مناسباً لك بعد استشارة مختص، يمكنك تعديل هدف المياه.','Athletes may need more fluids with sweat and heat. Adjust your water goal if appropriate after consulting a professional.','Les sportifs peuvent avoir besoin de plus de liquides avec la chaleur et la transpiration. Ajustez votre objectif si cela convient après avis professionnel.'],
+['اقتراح هدف','Suggested goal','Objectif suggéré'],['تم تحديث هدف المياه','Water goal updated','Objectif d’eau mis à jour'],
+['احرص على تناول مصادر بروتين متنوعة وشرب السوائل بانتظام وفق توجيهات طبيبك.','Choose varied protein sources and drink regularly according to your clinician’s advice.','Variez les sources de protéines et buvez régulièrement selon les conseils de votre médecin.'],
+['تفعيل الوضع الليلي','Enable dark mode','Activer le mode sombre'],['تفعيل الوضع النهاري','Enable light mode','Activer le mode clair'],['تبديل الوضع الليلي','Toggle dark mode','Changer le mode sombre'],
+['أكواب','cups','verres'],['كوب','cup','verre']
+]);
+let currentLang='ar',wordPattern;
+registerWords([
+['طعمية','Taameya','Taameya'],['فول مدمس','Fava beans','Fèves'],
+['كشري مصري','Egyptian koshari','Koshari égyptien'],['خبز بلدي','Baladi bread','Pain baladi'],
+['خبز فينو','Fino bread','Pain fino'],['بيض مسلوق','Boiled eggs','Œufs durs'],['بيض مقلي','Fried eggs','Œufs frits'],
+['جبن قريش','Qareesh cheese','Fromage qareesh'],['جبن فيتا','Feta cheese','Feta'],['جبن إسطنبولي','Istanbuli cheese','Fromage istanbuli'],
+['جبن مثلثات','Cheese triangles','Fromage en triangles'],['جبن كيري','Kiri cheese','Fromage Kiri'],['أرز أبيض','White rice','Riz blanc'],
+['مكرونة بشاميل','Béchamel pasta','Pâtes à la béchamel'],['دجاج مشوي أو مسلوق','Grilled or boiled chicken','Poulet grillé ou bouilli'],
+['دجاج بانيه','Breaded chicken','Poulet pané'],['محشي ورق عنب','Stuffed grape leaves','Feuilles de vigne farcies'],
+['محشي كرنب','Stuffed cabbage','Chou farci'],['كنافة','Kunafa','Kunafa'],['بسبوسة','Basbousa','Basboussa'],
+['فطير مشلتت','Feteer meshaltet','Feteer meshaltet'],['زيتون أسود','Black olives','Olives noires'],
+['تونة بالماء','Tuna in water','Thon au naturel'],['سلطة خضراء','Green salad','Salade verte'],
+['قرص صغير','Small disc','Petit disque'],['5 ملاعق','5 spoons','5 cuillères'],['طبق','Plate','Assiette'],
+['رغيف متوسط','Medium loaf','Pain moyen'],['بيضة','Egg','Œuf'],['50 جم','50 g','50 g'],['28 جم','28 g','28 g'],
+['ملعقة','Spoon','Cuillère'],['قطعة صغيرة','Small piece','Petite portion'],['قطعة','Piece','Portion'],['كوب','Cup','Tasse'],
+['ربع دجاجة','Quarter chicken','Quart de poulet'],['6 أصابع','6 pieces','6 morceaux'],['قطعة متوسطة','Medium piece','Portion moyenne'],
+['قطعة نصف كف','Half-palm piece','Portion de la moitié de la paume'],['فطيرة متوسطة','Medium pastry','Galette moyenne'],
+['6 حبات','6 pieces','6 unités'],['علبة','Can','Boîte'],['100 جم','100 g','100 g'],['100 مل','100 ml','100 ml'],
+['الكمية بالجرام','Amount in grams','Quantité en grammes'],['الكمية بالملليلتر','Amount in millilitres','Quantité en millilitres'],
+['للرّسم','Chart','Graphique']
+]);
+function compileWords(){
+ const keys=[...dictionary.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ wordPattern=new RegExp('(?<![\\u0621-\\u064A])('+keys.join('|')+')(?![\\u0621-\\u064A])','gu');
+}
+function translateWords(s){
+ if(currentLang==='ar')return s;
+ const idx=currentLang==='en'?0:1;
+ if(dictionary.has(s))return dictionary.get(s)[idx];
+ return s.replace(wordPattern,k=>dictionary.get(k)[idx]);
+}
+function initLanguage(saved,onChange){
+ currentLang=['ar','en','fr'].includes(saved)?saved:'ar';compileWords();
+ const originals=new WeakMap(),attrs=new WeakMap();let scheduled=false;
+ function localize(){
+  scheduled=false;
+  const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+  let node;
+  while(node=walker.nextNode()){
+   if(node.parentElement?.closest('script,style,[data-no-translate]'))continue;
+   const current=node.data;let rec=originals.get(node);
+   if(!rec||current!==rec.last){rec={original:current,last:current};originals.set(node,rec)}
+   const result=translateWords(rec.original);rec.last=result;if(current!==result)node.data=result;
+  }
+  document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>{
+   if(el.closest('[data-no-translate]'))return;
+   let map=attrs.get(el);if(!map){map={};attrs.set(el,map)}
+   ['placeholder','title','aria-label'].forEach(attr=>{
+    if(!el.hasAttribute(attr))return;
+    const current=el.getAttribute(attr);let rec=map[attr];
+    if(!rec||current!==rec.last)rec=map[attr]={original:current,last:current};
+    const result=translateWords(rec.original);rec.last=result;if(current!==result)el.setAttribute(attr,result);
+   });
+  });
+ }
+ function apply(){
+  document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';
+  document.getElementById('languageSelect').value=currentLang;localize();
+ }
+ apply();
+ const observer=new MutationObserver(()=>{
+  if(!scheduled){scheduled=true;requestAnimationFrame(localize)}
+ });
+ observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
+ document.getElementById('languageSelect').addEventListener('change',e=>{
+  currentLang=['ar','en','fr'].includes(e.target.value)?e.target.value:'ar';apply();onChange(currentLang);
+ });
+}
+
+</script>
+<script>
+const foods=[
+['طعمية','قرص صغير',80,'إفطار','🧆'],['فول مدمس','5 ملاعق',120,'إفطار','🫘'],['كشري مصري','طبق',840,'غداء','🍛'],['خبز بلدي','رغيف متوسط',270,'إفطار','🫓'],['خبز فينو','رغيف متوسط',200,'إفطار','🥖'],['بيض مسلوق','بيضة',78,'إفطار','🥚'],['بيض مقلي','بيضة',90,'إفطار','🍳'],['جبن قريش','50 جم',50,'إفطار','🧀'],['جبن فيتا','28 جم',75,'إفطار','🧀'],['جبن إسطنبولي','ملعقة',55,'إفطار','🧀'],['جبن مثلثات','قطعة',50,'إفطار','🧀'],['جبن كيري','قطعة',60,'إفطار','🧀'],['أرز أبيض','كوب',204,'غداء','🍚'],['مكرونة بشاميل','قطعة صغيرة',350,'غداء','🍝'],['دجاج مشوي أو مسلوق','ربع دجاجة',250,'غداء','🍗'],['دجاج بانيه','قطعة',290,'غداء','🍗'],['محشي ورق عنب','6 أصابع',390,'غداء','🍃'],['محشي كرنب','6 أصابع',330,'غداء','🥬'],['كنافة','قطعة متوسطة',350,'حلويات وتسالي','🍰'],['بسبوسة','قطعة نصف كف',150,'حلويات وتسالي','🍰'],['فطير مشلتت','فطيرة متوسطة',1500,'حلويات وتسالي','🥮'],['زيتون أسود','6 حبات',35,'حلويات وتسالي','🫒'],['تونة بالماء','علبة',120,'غداء','🐟'],['سلطة خضراء','طبق',105,'غداء','🥗']
+];
+const catalogGroups=[
+['الأكلات الشعبية والوجبات الجاهزة','Popular & Fast Food','Plats populaires et rapides',[
+['بيتزا بالجبن','Cheese pizza','Pizza au fromage',236],
+['بيتزا بالسجق','Sausage pizza','Pizza à la saucisse',234],
+['هامبورجر (قطعة لحم)','Hamburger patty','Steak haché de hamburger',286],
+['بطاطس شيبس','Potato chips','Chips de pommes de terre',520],
+['فشار','Popcorn','Pop-corn',286],
+['باتيه','Pâté pastry','Pâté en croûte',230],
+['كشري مصري (متوسط)','Egyptian koshari','Koshari égyptien',155],
+['شاورما دجاج','Chicken shawarma','Chawarma de poulet',215],
+['شاورما لحم','Meat shawarma','Chawarma de viande',250],
+['فلافل (طعمية)','Falafel (taameya)','Falafel (taameya)',330],
+['فول مدمس سادة','Plain fava beans','Fèves nature',110],
+['حمص بالطحينة','Hummus','Houmous',166],
+['ورق عنب محشي (بالأرز)','Rice-stuffed grape leaves','Feuilles de vigne au riz',160],
+['ملوخية مطبوخة','Cooked molokhia','Molokhia cuite',47],
+['شوربة عدس','Lentil soup','Soupe de lentilles',100]]],
+['النشويات والحبوب','Carbs & Grains','Féculents et céréales',[
+['أرز أبيض مسلوق','Boiled white rice','Riz blanc bouilli',116],
+['مكرونة مسلوقة','Boiled pasta','Pâtes bouillies',115],
+['خبز أبيض (فينو/شامي)','White bread (fino/pita)','Pain blanc (fino/pita)',243],
+['خبز أسمر (بلدي/توست)','Wholemeal bread (baladi/toast)','Pain complet (baladi/toast)',229],
+['كورن فليكس','Corn flakes','Corn-flakes',367],
+['شوفان جاف','Dry oats','Flocons d’avoine secs',389],
+['عدس جاف','Dry lentils','Lentilles sèches',340],
+['حمص الشام','Egyptian chickpeas','Pois chiches égyptiens',350],
+['ترمس','Lupini beans','Lupins',372]]],
+['اللحوم والدواجن والأسماك','Meat, Poultry & Fish','Viandes, volailles et poissons',[
+['فراخ مشوية (بدون جلد)','Grilled chicken, skinless','Poulet grillé sans peau',130],
+['فراخ مقلية (بروستد)','Fried chicken','Poulet frit',290],
+['لحم بقري ستيك','Beef steak','Steak de bœuf',273],
+['لحم ضأن','Lamb','Agneau',300],
+['كبدة مشوية','Grilled liver','Foie grillé',200],
+['سجق','Sausage','Saucisse',330],
+['بسطرمة','Pastrami','Pastrami',280],
+['لانشون','Luncheon meat','Mortadelle',172],
+['سمك بلطي مشوي','Grilled tilapia','Tilapia grillé',100],
+['سلمون مشوي','Grilled salmon','Saumon grillé',108],
+['جمبري مسلوق/مشوي','Boiled/grilled shrimp','Crevettes bouillies/grillées',90],
+['تونة معلبة (بالزيت)','Canned tuna in oil','Thon en conserve à l’huile',280],
+['رنجة مدخنة','Smoked herring','Hareng fumé',189],
+['بيض مسلوق','Boiled eggs','Œufs durs',155]]],
+['الأجبان والألبان والمكسرات والدهون','Dairy, Nuts & Fats','Produits laitiers, noix et matières grasses',[
+['جبنة قريش','Qareesh cheese','Fromage qareesh',116],
+['جبنة رومي','Roumy cheese','Fromage roumy',313],
+['جبنة شيدر','Cheddar cheese','Cheddar',398],
+['جبنة موزاريلا','Mozzarella','Mozzarella',280],
+['حليب كامل الدسم','Whole milk','Lait entier',61],
+['زبادي سادة','Plain yogurt','Yaourt nature',55],
+['زيت طهي / سمن بلدي','Cooking oil / ghee','Huile de cuisson / ghee',900],
+['زبدة','Butter','Beurre',717],
+['فول سوداني','Peanuts','Cacahuètes',585],
+['لوز / عين جمل','Almonds / walnuts','Amandes / noix',625]]],
+['الخضراوات والفواكه','Fruits & Vegetables','Fruits et légumes',[
+['خيار','Cucumber','Concombre',12],
+['خس','Lettuce','Laitue',11],
+['طماطم','Tomatoes','Tomates',20],
+['بطاطس مسلوقة','Boiled potatoes','Pommes de terre bouillies',85],
+['بطاطس مقلية','French fries','Frites',312],
+['بامية / كوسة مطبوخة','Cooked okra / zucchini','Gombo / courgettes cuits',29],
+['بطيخ','Watermelon','Pastèque',16],
+['تفاح','Apple','Pomme',58],
+['موز','Banana','Banane',89],
+['مانجو','Mango','Mangue',66],
+['برتقال','Orange','Orange',47],
+['بلح / تمر','Dates','Dattes',247],
+['أفوكادو','Avocado','Avocat',160]]],
+['الحلويات والمشروبات','Sweets & Drinks','Desserts et boissons',[
+['كنافة محشوة','Stuffed kunafa','Kunafa fourrée',400],
+['بسبوسة بالمكسرات','Basbousa with nuts','Basboussa aux noix',380],
+['بقلاوة','Baklava','Baklava',390],
+['حلاوة طحينية','Halva','Halva',516],
+['آيس كريم','Ice cream','Glace',210],
+['شوكولاتة بالحليب','Milk chocolate','Chocolat au lait',535],
+['عسل نحل','Honey','Miel',320],
+['أرز باللبن','Rice pudding','Riz au lait',144],
+['مشروبات غازية (كولا)','Cola','Soda au cola',42],
+['عصير برتقال طبيعي','Fresh orange juice','Jus d’orange frais',45]]]
+];
+const portionCount=foods.length;
+catalogGroups.forEach(([ar,en,fr,items],g)=>items.forEach(([name,english,french,kcal])=>{
+ foods.push([name,'100 جم / مل',kcal,ar,['🍲','🌾','🍗','🧀','🍎','🍰'][g]]);
+}));
+// Append new foods so previously saved food indices remain valid.
+foods.push(['زيت زيتون','100 جم',884,'الأجبان والألبان والمكسرات والدهون','🫒']);
+foods.push(['زبادي يوناني سادة','100 جم',73,'الأجبان والألبان والمكسرات والدهون','🥛']);
+const liquidNames=['حليب كامل الدسم','مشروبات غازية (كولا)','عصير برتقال طبيعي'];
+foods.slice(portionCount).forEach(f=>{f[1]=liquidNames.includes(f[0])?'100 مل':'100 جم'});
+const foodTranslations=new Map();
+catalogGroups.forEach(([ar,en,fr,items])=>{
+ foodTranslations.set(ar,[en,fr]);
+ items.forEach(([name,english,french])=>foodTranslations.set(name,[english,french]));
+});
+
+registerWords([...foodTranslations].map(([ar,[en,fr]])=>[ar,en,fr]));
+const categories=['الكل','إفطار','غداء','حلويات وتسالي'], meals=['فطار','غداء','عشاء','سناك'], colors=['#469b64','#218355','#74a975','#94b86d'];
+const $=id=>document.getElementById(id), fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n), key='nutritrack.eg.v1';
+const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let state={goal:2000,days:{}}, storageOK=true;
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Number.isFinite(saved.goal)&&saved.goal>0&&saved.days&&typeof saved.days==='object')state=saved}catch(e){storageOK=false}
+if(!Number.isInteger(state.waterGoal)||state.waterGoal<1||state.waterGoal>20)state.waterGoal=8;
+if(!state.waterDays||typeof state.waterDays!=='object'||Array.isArray(state.waterDays))state.waterDays={};
+function waterToday(){const n=state.waterDays[dayKey()];return Number.isSafeInteger(n)&&n>=0?n:0}
+function save(skipHistory=false){if(!skipHistory)syncHistoryToday();try{localStorage.setItem(key,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}if(!storageOK)document.querySelector('.local').textContent='تعذر الحفظ المحلي'}
+let category='الكل',selected=-1,timer,catalogMode='per100';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>Array.isArray(state.days[dayKey()])?state.days[dayKey()]:[];
+const sum=rows=>rows.reduce((a,r)=>a+(foods[r.food]?.[2]||0)*r.qty,0);
+function restartMotion(el, name) {
+  el.classList.remove(name);
+  void el.offsetWidth;
+  el.classList.add(name);
+}
+function toast(s){
+  const el=$('toast');
+  el.textContent=s;el.hidden=false;restartMotion(el,'is-showing');
+  clearTimeout(timer);
+  timer=setTimeout(()=>{el.hidden=true;el.classList.remove('is-showing')},2800);
+}
+function norm(s){return s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[\u064B-\u065F]/g,'').trim()}
+function renderFoods(){
+ const cats=catalogMode==='per100'?['الكل',...catalogGroups.map(g=>g[0])]:categories;
+ $('chips').innerHTML=cats.map(c=>`<button type="button" class="chip ${c===category?'active':''}" aria-pressed="${c===category}" data-cat="${c}">${c}</button>`).join('');
+ const q=norm($('search').value);const list=foods.map((f,i)=>({f,i})).filter(({f,i})=>
+  (catalogMode==='per100'?i>=portionCount:i<portionCount)&&(category==='الكل'||f[3]===category)&&
+  norm([f[0],f[1],...(dictionary.get(f[0])||[])].join(' ')).includes(q));
+ $('foods').innerHTML=list.length?list.map(({f,i})=>`<button type="button" class="food ${selected===i?'selected':''}" data-food="${i}" aria-pressed="${selected===i}"><span class="food-art" style="--tint:${f[3]==='غداء'?'#f5edda':f[3]==='إفطار'?'#e7f2df':'#f9e8d9'}" aria-hidden="true">${f[4]}</span><span class="food-info"><b>${f[0]}</b><small>${f[1]}</small><span class="kcal">${fmt(f[2])} سعرة</span></span></button>`).join(''):'<div class="empty">لا توجد نتائج مطابقة.</div>';
+ $('selectedName').textContent=selected<0?'اختر صنفاً لإضافته':`المختار · ${foods[selected][0]} (${foods[selected][1]})`;$('addBtn').disabled=selected<0;
+ renderPreview();
+}
+function renderPreview(){
+ const qty=Number($('qty').value),f=foods[selected],per100=selected>=portionCount;
+ $('qtyLabel').textContent=catalogMode==='portions'?'عدد الحصص':f&&f[1]==='100 مل'?'الكمية بالملليلتر':'الكمية بالجرام';
+ $('qty').max=catalogMode==='per100'?5000:50;
+ $('caloriePreview').textContent=f&&Number.isFinite(qty)&&qty>0&&qty<=(per100?5000:50)
+  ?'السعرات المقدرة: '+fmt(f[2]*qty/(per100?100:1))+' سعرة':'';
+}
+let lastMotionTotal=null;
+function renderSummary(){
+ const rows=today(),total=sum(rows),left=state.goal-total,pct=total/state.goal*100,over=left<0;
+ $('date').textContent='اليوم: '+new Intl.DateTimeFormat({ar:'ar-EG',en:'en-GB',fr:'fr-FR'}[currentLang],{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+ $('consumed').textContent=fmt(total);
+ if(lastMotionTotal!==null&&lastMotionTotal!==total)restartMotion($('consumed'),'nt-total-pulse');
+ lastMotionTotal=total;$('remaining').textContent=fmt(Math.abs(left));$('remainingLabel').textContent=over?'تجاوز الهدف':'المتبقي';$('goalText').textContent=`الهدف ${fmt(state.goal)} سعرة`;
+ $('fill').style.width=Math.min(pct,100)+'%';$('fill').classList.toggle('over',over);$('ring').classList.toggle('over',over);$('ring').style.setProperty('--pct',Math.min(pct,100)+'%');$('percent').textContent=Math.round(pct)+'%';$('progress').setAttribute('aria-valuemax',state.goal);$('progress').setAttribute('aria-valuenow',Math.min(total,state.goal));$('status').textContent=over?'تجاوزت الهدف':left===0?'تم بلوغ الهدف':'ضمن الهدف';
+ $('entryCount').textContent=rows.length?`${fmt(rows.length)} وجبة مسجلة`:'وجباتك المسجلة اليوم';$('reset').disabled=!rows.length&&!waterToday()&&!state.closedDays?.[dayKey()];$('archiveDay').disabled=!rows.length&&!waterToday();
+ renderWater();
+ $('log').innerHTML=rows.length?rows.map((r,i)=>{const f=foods[r.food];return f?`<div class="entry"><span class="food-art" style="--tint:#e7f2df">${f[4]}</span><div class="entry-info"><b>${f[0]}</b><small>${esc(r.meal)} · ${i>=0&&r.food>=portionCount?fmt(r.qty*100)+' '+(f[1]==='100 مل'?'مل':'جم'):fmt(r.qty)+' حصة'}</small><span class="kcal">${fmt(f[2]*r.qty)} سعرة</span></div><button class="delete" data-delete="${i}" aria-label="حذف ${f[0]}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 10v8m4-8v8"/></svg></button></div>`:''}).join(''):'<div class="empty"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18c0 5-4 9-9 9s-9-4-9-9Zm4-4c-2-3 3-3 1-6m5 6c-2-3 3-3 1-6"/></svg>لم تسجل أي وجبة اليوم بعد.</div>';
+ const amounts=meals.map(m=>sum(rows.filter(r=>r.meal===m))),max=Math.max(...amounts,1);
+ $('bars').innerHTML=meals.map((m,i)=>`<div><div class="bar-head"><b>${m}</b><span>${fmt(amounts[i])} سعرة</span></div><div class="bar-track"><div class="bar-fill" style="width:${amounts[i]/max*100}%;background:${colors[i]}"></div></div></div>`).join('');
+ const records=state.history||Object.fromEntries(Object.entries(state.days).filter(([,r])=>Array.isArray(r)).map(([d,r])=>[d,{calories:sum(r),mealCount:r.length}]));
+ const dates=Object.keys(records).filter(d=>d!==dayKey()&&(records[d].mealCount||records[d].water)).sort().reverse();
+ $('history').innerHTML=dates.length?dates.map(d=>`<div class="history-row"><span>${esc(d)}</span><b>${fmt(records[d].calories)} سعرة</b></div>`).join(''):'<div class="empty">ستظهر ملخصات الأيام السابقة هنا عند تسجيل وجبات جديدة.</div>';
+}
+$('search').addEventListener('input',renderFoods);
+document.querySelector('.catalog-modes').addEventListener('click',e=>{
+ const b=e.target.closest('[data-mode]');if(!b||!['per100','portions'].includes(b.dataset.mode)||b.dataset.mode===catalogMode)return;
+ catalogMode=b.dataset.mode;category='الكل';selected=-1;$('qty').value=catalogMode==='per100'?'100':'1';
+ document.querySelectorAll('[data-mode]').forEach(el=>{el.classList.toggle('active',el.dataset.mode===catalogMode);el.setAttribute('aria-pressed',String(el.dataset.mode===catalogMode))});
+ renderFoods();$('foods').scrollTop=0;
+});
+$('qty').addEventListener('input',renderPreview);
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){category=b.dataset.cat;renderFoods();$('foods').scrollTop=0}});
+$('foods').addEventListener('click',e=>{const b=e.target.closest('[data-food]');if(b){selected=Number(b.dataset.food);$('error').textContent='';renderFoods()}});
+$('addForm').addEventListener('submit',e=>{
+ e.preventDefault();const raw=$('qty').value.trim(),qty=Number(raw),per100=selected>=portionCount,max=per100?5000:50;
+ if(selected<0||!raw||!Number.isFinite(qty)||qty<=0||qty>max){$('error').textContent=per100?'أدخل كمية أكبر من صفر ولا تتجاوز 5000 جم أو مل.':'أدخل عدد حصص أكبر من صفر ولا يتجاوز 50.';return}
+ const rows=today().slice();rows.push({food:selected,qty:per100?qty/100:qty,meal:$('meal').value});
+ state.days[dayKey()]=rows;save();renderSummary();$('error').textContent='';$('qty').value=per100?'100':'1';renderPreview();toast('تمت إضافة الوجبة إلى سجل اليوم');
+});
+$('qty').addEventListener('invalid',()=>{$('error').textContent=catalogMode==='per100'?'أدخل كمية أكبر من صفر ولا تتجاوز 5000 جم أو مل.':'أدخل عدد حصص أكبر من صفر ولا يتجاوز 50.'});
+$('log').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(b){const rows=today().slice();rows.splice(Number(b.dataset.delete),1);state.days[dayKey()]=rows;save();renderSummary();toast('تم حذف الوجبة')}});
+$('goalBtn').onclick=()=>{$('goalInput').value=state.goal;$('goalDialog').showModal()};
+$('goalForm').onsubmit=e=>{e.preventDefault();const n=Number($('goalInput').value);if(n>=1&&n<=20000){state.goal=n;save();renderSummary();$('goalDialog').close();toast('تم حفظ الهدف')}};
+$('reset').onclick=()=>$('resetDialog').showModal();$('confirmReset').onclick=()=>{delete state.days[dayKey()];delete state.waterDays[dayKey()];if(state.closedDays)delete state.closedDays[dayKey()];if(state.history)delete state.history[dayKey()];if(state.activityWaterAdded)delete state.activityWaterAdded[dayKey()];save();renderSummary();$('resetDialog').close();toast('تمت إعادة ضبط اليوم')};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+function renderWater(){
+ const count=waterToday(),goal=state.waterGoal;
+ $('waterCount').textContent=count+' / '+goal;
+ $('waterFill').style.width=Math.min(count/goal*100,100)+'%';
+ $('waterProgress').setAttribute('aria-valuemax',goal);
+ $('waterProgress').setAttribute('aria-valuenow',Math.min(count,goal));
+ $('waterMinus').disabled=count===0;
+ $('waterMessage').textContent=count>=goal?'ممتاز! وصلت لهدفك اليومي من المياه.':'';
+ const cup='<svg width="19" height="23" viewBox="0 0 20 24" fill="none" aria-hidden="true"><path d="M3 3h14l-2 18H5L3 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.3 10c3-2 5 2 8 0s4-1 4-1v2l-1.3 9H5.8L4.3 10Z" fill="currentColor" opacity=".75"/></svg>';
+ $('cups').innerHTML=Array.from({length:goal},(_,i)=>`<button type="button" class="cup ${i<count?'filled':''}" data-cup="${i+1}" aria-label="تعيين العدد إلى ${i+1} كوب" aria-pressed="${i<count}">${cup}</button>`).join('');
+}
+function setWater(n){
+ if(!Number.isSafeInteger(n)||n<0)return;
+ state.waterDays[dayKey()]=n;save();renderSummary();
+}
+$('waterPlus').onclick=()=>setWater(waterToday()+1);
+$('waterMinus').onclick=()=>setWater(Math.max(0,waterToday()-1));
+$('cups').addEventListener('click',e=>{const b=e.target.closest('[data-cup]');if(b)setWater(Number(b.dataset.cup))});
+$('waterGoalBtn').onclick=()=>{$('waterGoalInput').value=state.waterGoal;$('waterDialog').showModal()};
+$('waterGoalForm').onsubmit=e=>{
+ e.preventDefault();const n=Number($('waterGoalInput').value);
+ if(!Number.isInteger(n)||n<1||n>20)return;
+ state.waterGoal=n;save();renderSummary();$('waterDialog').close();toast('تم حفظ هدف المياه');
+};
+renderFoods();renderSummary();
+const pages=['daily','advisor','water','reminders','history'];let activePage='daily';
+function switchPage(page){
+ if(typeof page==='boolean')page=page?'advisor':'daily';
+ if(!pages.includes(page))return;
+ activePage=page;
+ pages.forEach(p=>{
+  $(p+'Page').hidden=p!==page;
+  $(p+'Tab').setAttribute('aria-selected',String(p===page));
+  $(p+'Tab').tabIndex=p===page?0:-1;
+ });
+ $(page==='water'?'waterSlot':'waterHome').appendChild($('waterCard'));
+ if(page==='advisor'){if(lastMacroGoal!==null&&lastMacroGoal!==state.goal)clearAdvice();renderPlan()}
+ if(page==='reminders'){renderPlan();updateNotificationStatus()}
+ if(page==='history')renderHistory();
+}
+pages.forEach(p=>$(p+'Tab').onclick=()=>switchPage(p));
+document.querySelector('.tabs').addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+  e.preventDefault();const i=pages.indexOf(activePage);
+  const next=e.key==='Home'?0:e.key==='End'?pages.length-1:(i+(e.key==='ArrowLeft'?1:pages.length-1))%pages.length;
+  switchPage(pages[next]);$(pages[next]+'Tab').focus();
+ }
+});
+function showTheme(){
+ const dark=state.theme==='dark';
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ $('themeToggle').textContent=dark?'☀':'☾';
+ $('themeToggle').setAttribute('aria-label',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي');
+ $('themeToggle').setAttribute('aria-pressed',String(dark));
+}
+$('themeToggle').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';showTheme();save()};
+let themeMotionTimer;
+$('themeToggle').addEventListener('click',()=>{
+  document.body.classList.add('nt-theme-changing');
+  clearTimeout(themeMotionTimer);
+  themeMotionTimer=setTimeout(()=>document.body.classList.remove('nt-theme-changing'),300);
+},true);
+document.addEventListener('invalid',e=>{
+  if(e.target.matches('input, select, textarea'))restartMotion(e.target,'nt-invalid');
+},true);
+document.addEventListener('input',e=>e.target.classList?.remove('nt-invalid'));
+document.addEventListener('animationend',e=>{
+  if(e.animationName==='ntShake')e.target.classList.remove('nt-invalid');
+  if(e.animationName==='ntPulse')e.target.classList.remove('nt-total-pulse');
+});
+showTheme();
+let suggestedGoal=null,lastMacroGoal=null;
+function bmiClass(bmi){
+ if(bmi<18.5)return ['نحافة','bmi-blue'];
+ if(bmi<25)return ['وزن طبيعي','bmi-green'];
+ if(bmi<30)return ['زيادة وزن','bmi-orange'];
+ if(bmi<35)return ['سمنة درجة أولى','bmi-red'];
+ if(bmi<40)return ['سمنة درجة ثانية','bmi-darkred'];
+ return ['سمنة مفرطة','bmi-darkred'];
+}
+function macroRatios(goal,special){
+ let ratios=goal==='lose'?[30,40,30]:goal==='gain'?[30,50,20]:[25,50,25];
+ if(special==='athlete')ratios=goal==='lose'?[35,40,25]:goal==='gain'?[35,45,20]:[30,45,25];
+ if(special==='senior'&&goal==='maintain')ratios=[30,45,25];
+ return ratios;
+}
+function macroMarkup(goal,special){
+ const ratios=macroRatios(goal,special),targets=dailyMacroTargets(state.goal,goal,special);
+ const names=['البروتين','الكربوهيدرات','الدهون'],energy=[4,4,9],colors=['#378e69','#68a5ce','#d4a351'];
+ return '<h3 class="macro-title">توزيع الماكروز اليومي</h3><div class="result-detail">تقدير توضيحي حسب هدفك اليومي المحفوظ: '+fmt(state.goal)+' سعرة.</div><div class="macro-grid">'+
+ names.map((n,i)=>'<div class="macro-row"><div><b>'+n+'</b><span>'+ratios[i]+'% · '+fmt(targets[i+1])+' جم</span></div><div class="macro-bar"><i style="width:'+ratios[i]+'%;background:'+colors[i]+'"></i></div></div>').join('')+'</div>';
+}
+function clearAdvice(){
+ suggestedGoal=null;lastMacroGoal=null;$('applyGoal').hidden=true;$('advError').textContent='';
+ $('pregWarning').hidden=$('advSpecial').value!=='pregnancy';
+ $('advResult').textContent='ستظهر النتيجة هنا بعد إكمال البيانات.';
+}
+$('advisorForm').addEventListener('input',clearAdvice);
+$('advisorForm').addEventListener('change',clearAdvice);
+function suspendPlanIfNeeded(){
+ const ageText=$('advAge').value.trim();
+ if(state.adultPlanning===true&&($('advSpecial').value==='pregnancy'||(ageText&&Number(ageText)<18))){
+  state.adultPlanning=false;save();renderPlan();
+ }
+}
+$('advisorForm').addEventListener('input',suspendPlanIfNeeded);
+$('advisorForm').addEventListener('change',suspendPlanIfNeeded);
+$('advisorForm').addEventListener('submit',e=>{
+ e.preventDefault();clearAdvice();
+ const w=Number($('advWeight').value),h=Number($('advHeight').value),age=Number($('advAge').value);
+ const sex=$('advSex').value,activity=Number($('advActivity').value),goal=$('advGoal').value,special=$('advSpecial').value||'normal';
+ if(!Number.isFinite(w)||w<20||w>300||!Number.isFinite(h)||h<100||h>250||
+    !Number.isInteger(age)||age<10||age>100||!['male','female'].includes(sex)||
+    ![1.2,1.375,1.55,1.725].includes(activity)||!['lose','maintain','gain'].includes(goal)||!['normal','athlete','senior','pregnancy'].includes(special)){
+  $('advError').textContent='أكمل جميع الحقول بقيم صحيحة. الوزن من 20 إلى 300 كجم، والطول من 100 إلى 250 سم، والعمر من 10 إلى 100 سنة.';
+  return;
+ }
+ if(age<18){
+  state.adultPlanning=false;save();renderPlan();
+  $('advResult').textContent='احتياجات الجسم أثناء النمو تختلف من شخص لآخر. لا يقدم المستشار تقديرات للوزن أو السعرات لمن هم دون 18 عاماً. تحدث مع ولي أمر أو طبيب أو أخصائي تغذية عن احتياجاتك. تناول وجبات متنوعة ومنتظمة.';
+  return;
+ }
+ if(special==='pregnancy'){
+  state.adultPlanning=false;save();renderPlan();
+  $('advResult').textContent='في الحمل تتغير الاحتياجات حسب مرحلة الحمل والحالة الصحية. لا يحسب التطبيق عجزاً للسعرات أو هدفاً للوزن في هذه الحالة. حددي احتياجاتك مع طبيبك أو أخصائي التغذية.';
+  return;
+ }
+ if(special==='senior'&&age<60){$('advError').textContent='خيار كبار السن مخصص للأعمار من 60 عاماً فأكثر.';return;}
+ state.adultPlanning=true;state.planGoalType=goal;state.planSpecial=special;save();renderPlan();
+ const meters=h/100,bmi=w/(meters*meters),low=18.5*meters*meters,high=24.9*meters*meters;
+ const [category,badge]=bmiClass(bmi);
+ const bmr=10*w+6.25*h-5*age+(sex==='male'?5:-161),tdee=bmr*activity;
+ const target=Math.round(goal==='lose'?Math.max(sex==='female'?1200:1500,tdee-500):goal==='gain'?tdee+400:tdee);
+ suggestedGoal=target;lastMacroGoal=state.goal;
+ $('advResult').innerHTML='<div class="result-copy">أهلاً! إليك تقديراً تعليمياً بناءً على بياناتك.</div>'+
+ '<div class="result-metrics">'+
+ '<div class="result-metric"><small>مؤشر كتلة الجسم</small><b>'+bmi.toFixed(2)+'</b><small><span class="bmi-badge '+badge+'">'+category+'</span></small></div>'+
+ '<div class="result-metric"><small>النطاق المرجعي للوزن</small><b>'+fmt(Math.round(low*10)/10)+' – '+fmt(Math.round(high*10)/10)+'</b><small>كجم وفق مؤشر الكتلة</small></div>'+
+ '<div class="result-metric"><small>السعرات اليومية المقدرة لهدفك</small><b>'+fmt(target)+'</b><small>سعرة / يوم</small></div>'+
+ '<div class="result-metric"><small>الأيض الأساسي BMR</small><b>'+fmt(Math.round(bmr))+'</b><small>سعرة / يوم</small></div></div>'+
+ '<div class="result-detail">الاحتياج اليومي قبل تعديل الهدف (TDEE): '+fmt(Math.round(tdee))+' سعرة. تعتمد الحسابات على معادلة Mifflin–St Jeor. مؤشر الكتلة تقدير عام ولا يحدد الوزن المناسب لكل شخص. ناقش أهدافك مع مختص، خصوصاً أثناء الحمل أو الرضاعة أو عند وجود حالة صحية.</div>'+
+ '<button type="button" class="water-settings" data-open-plan>عرض خطة الوجبات</button>'+
+ '<div id="macroSection">'+macroMarkup(goal,special)+'</div>'+
+ (special==='athlete'?'<p class="special-note">للرياضيين قد تزيد الحاجة للسوائل مع التعرق والحرارة. إذا كان ذلك مناسباً لك بعد استشارة مختص، يمكنك تعديل هدف المياه.'+
+ (state.waterGoal<20?' <button type="button" class="water-settings" data-water-suggest>اقتراح هدف '+(state.waterGoal+1)+' أكواب</button>':'')+'</p>':'')+
+ (special==='senior'||age>=60?'<p class="special-note">احرص على تناول مصادر بروتين متنوعة وشرب السوائل بانتظام وفق توجيهات طبيبك.</p>':'');
+ $('applyGoal').hidden=false;
+});
+$('advResult').addEventListener('click',e=>{
+ if(e.target.closest('[data-open-plan]')){$('advisorMealPlan').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(e.target.closest('[data-water-suggest]')&&suggestedGoal!==null&&state.waterGoal<20){
+  state.waterGoal++;save();renderSummary();clearAdvice();toast('تم تحديث هدف المياه');
+ }
+});
+$('applyGoal').onclick=()=>{
+ if(suggestedGoal===null||!Number.isFinite(suggestedGoal)||suggestedGoal<1||suggestedGoal>20000)return;
+ state.goal=suggestedGoal;lastMacroGoal=state.goal;
+ $('macroSection').innerHTML=macroMarkup($('advGoal').value,$('advSpecial').value||'normal');
+ save();renderSummary();renderPlan();switchPage(false);toast('تم تحديث هدفك اليومي');
+};
+registerWords([
+ ['التنبيهات ومقترحات اليوم','Reminders & Today’s Plan','Rappels et suggestions du jour'],
+ ['التنبيهات والخطة','Reminders & Plan','Rappels et plan'],
+ ['حصة مستهدفة من الهدف اليومي','target share of daily goal','part visée de l’objectif quotidien'],
+ ['تم تقييد بعض الكميات لتبقى الاقتراحات عملية.','Some amounts were limited to keep suggestions practical.','Certaines quantités ont été limitées pour rester pratiques.'],
+ ['تنظيم يومك','Organize your day','Organisez votre journée'],
+ ['اضبط مواعيد وجباتك واستعرض أفكاراً متنوعة لليوم.','Set meal times and explore varied meal ideas.','Réglez vos horaires et découvrez des idées de repas.'],
+ ['للدراسة والتقدير فقط (For study only, ask a professional)','For study and estimation only, ask a professional','Étude et estimation uniquement, consultez un professionnel'],
+ ['مواعيد الوجبات والتنبيهات','Meal times & reminders','Horaires et rappels des repas'],
+ ['المواعيد حسب توقيت جهازك','Times use your device’s local time','Les horaires utilisent l’heure locale de votre appareil'],
+ ['تفعيل إشعارات المتصفح','Enable Notifications','Activer les notifications'],
+ ['اختبار التنبيه الآن','Test Notification','Tester la notification'],
+ ['إغلاق التنبيه','Close alert','Fermer l’alerte'],
+ ['تعمل التنبيهات أثناء فتح التطبيق. قد يؤخر المتصفح التنبيهات في الخلفية. يظهر تنبيه داخل التطبيق حتى عند حظر إشعارات المتصفح.','Reminders work while the app is open. Background tabs may be delayed. An in-app alert appears even when browser notifications are blocked.','Les rappels fonctionnent lorsque l’application est ouverte. Les onglets en arrière-plan peuvent être retardés. Une alerte interne apparaît même si les notifications sont bloquées.'],
+ ['اقتراح أكل اليوم','Today’s meal ideas','Idées de repas du jour'],
+ ['أفكار من قاعدة الأطعمة المحلية','Ideas from the local food catalog','Idées du catalogue local'],
+ ['اقتراح جديد','Shuffle Plan','Nouvelles idées'],
+ ['الإفطار','Breakfast','Petit-déjeuner'],['الغداء','Lunch','Déjeuner'],['سناك','Snack','En-cas'],['العشاء','Dinner','Dîner'],
+ ['إضافة للوجبات','Add to Today’s Log','Ajouter au journal du jour'],
+ ['تمت إضافة الوجبة المقترحة','Suggested meal added','Repas suggéré ajouté'],
+ ['تمت الإضافة','Added','Ajouté'],['مفعل','On','Activé'],['متوقف','Off','Désactivé'],
+ ['تذكير الوجبات','Meal reminder','Rappel de repas'],['حان موعد وجبتك','It’s time for your meal','Il est temps de manger'],
+ ['هذا اختبار لتنبيه الوجبات.','This is a meal reminder test.','Ceci est un test de rappel de repas.'],
+ ['اختبار التنبيه','Notification test','Test de notification'],
+ ['إشعارات المتصفح مفعلة.','Browser notifications are enabled.','Les notifications du navigateur sont activées.'],
+ ['إشعارات المتصفح محظورة. يمكنك السماح بها من إعدادات المتصفح.','Browser notifications are blocked. You can allow them in browser settings.','Les notifications sont bloquées. Autorisez-les dans les paramètres du navigateur.'],
+ ['إشعارات المتصفح غير مدعومة هنا. التنبيهات داخل التطبيق متاحة.','Browser notifications are unavailable here. In-app alerts remain available.','Les notifications du navigateur sont indisponibles ici. Les alertes internes restent disponibles.'],
+ ['فعّل إشعارات المتصفح للسماح بالتنبيه خارج الصفحة.','Enable browser notifications for alerts outside the page.','Activez les notifications pour les alertes hors de la page.'],
+ ['تعذر تفعيل الإشعارات. التنبيهات داخل التطبيق متاحة.','Could not enable notifications. In-app alerts remain available.','Impossible d’activer les notifications. Les alertes internes restent disponibles.'],
+ ['تعذر عرض إشعار المتصفح. التنبيه داخل التطبيق متاح.','The browser could not display the notification. The in-app alert is available.','Le navigateur n’a pas pu afficher la notification. L’alerte interne reste disponible.'],
+ ['أفكار عامة مرنة للوجبات. يمكنك تعديل الكميات حسب احتياجاتك. للتقدير حسب الهدف، أكمل المستشار للبالغين.','Flexible meal ideas. Adjust portions to your needs. Complete the adult advisor for estimates based on your goal.','Idées de repas flexibles. Adaptez les portions à vos besoins. Complétez le conseiller adulte pour une estimation selon votre objectif.'],
+ ['توزيع تقديري حسب هدفك اليومي المحفوظ. الكميات قابلة للتعديل حسب احتياجاتك.','Approximate split based on your saved daily goal. Adjust portions to your needs.','Répartition approximative selon votre objectif enregistré. Adaptez les portions à vos besoins.'],
+ ['من الهدف اليومي','of daily goal','de l’objectif quotidien'],['توقيت الوجبة','Meal time','Horaire du repas']
+]);
+const reminderMeals=[
+ {id:'breakfast',label:'الإفطار',meal:'فطار',time:'09:00',share:.25},
+ {id:'lunch',label:'الغداء',meal:'غداء',time:'14:30',share:.40},
+ {id:'snack',label:'سناك',meal:'سناك',time:'17:30',share:.15},
+ {id:'dinner',label:'العشاء',meal:'عشاء',time:'21:00',share:.20}
+];
+// Each meal contains food names from the per-100g catalog and example amounts.
+const planIdeas={
+ ar:[
+  [[['فول مدمس سادة',150],['بيض مسلوق',55],['خبز أسمر (بلدي/توست)',65]],[['فراخ مشوية (بدون جلد)',150],['أرز أبيض مسلوق',180],['خيار',100],['طماطم',100]],[['تفاح',160],['زبادي سادة',120]],[['جبنة قريش',120],['زبادي سادة',120],['خيار',100],['خبز أسمر (بلدي/توست)',60]]],
+  [[['خبز أسمر (بلدي/توست)',80],['جبنة رومي',35],['طماطم',100],['بيض مسلوق',55]],[['سمك بلطي مشوي',160],['أرز أبيض مسلوق',180],['ملوخية مطبوخة',150]],[['موز',120],['فول سوداني',25]],[['شوربة عدس',250],['خبز أسمر (بلدي/توست)',65],['خيار',100]]],
+  [[['فول مدمس سادة',140],['جبنة قريش',80],['خبز أسمر (بلدي/توست)',65],['خيار',80]],[['لحم بقري ستيك',130],['مكرونة مسلوقة',180],['طماطم',120]],[['برتقال',160],['زبادي سادة',140]],[['بيض مسلوق',100],['خبز أسمر (بلدي/توست)',65],['خيار',100],['طماطم',100]]]
+ ],
+ en:[
+  [[['شوفان جاف',55],['حليب كامل الدسم',200],['موز',120]],[['فراخ مشوية (بدون جلد)',150],['أرز أبيض مسلوق',180],['خيار',100],['طماطم',100]],[['تفاح',160],['زبادي سادة',120]],[['شوربة عدس',250],['خبز أسمر (بلدي/توست)',65],['جبنة قريش',80]]],
+  [[['بيض مسلوق',100],['خبز أبيض (فينو/شامي)',75],['برتقال',150]],[['سلمون مشوي',160],['أرز أبيض مسلوق',180],['خيار',100],['طماطم',100]],[['موز',120],['فول سوداني',25]],[['حمص بالطحينة',140],['خبز أسمر (بلدي/توست)',65],['خيار',100]]],
+  [[['شوفان جاف',55],['زبادي سادة',160],['مانجو',120]],[['لحم بقري ستيك',130],['مكرونة مسلوقة',180],['طماطم',120]],[['تفاح',160],['لوز / عين جمل',25]],[['بيض مسلوق',100],['خبز أسمر (بلدي/توست)',65],['خيار',100]]]
+ ],
+ fr:[
+  [[['خبز أسمر (بلدي/توست)',80],['بيض مسلوق',100],['برتقال',150]],[['فراخ مشوية (بدون جلد)',150],['مكرونة مسلوقة',180],['طماطم',120]],[['تفاح',160],['زبادي سادة',120]],[['شوربة عدس',250],['خبز أسمر (بلدي/توست)',65],['جبنة قريش',80]]],
+  [[['شوفان جاف',55],['حليب كامل الدسم',200],['موز',120]],[['سلمون مشوي',160],['أرز أبيض مسلوق',180],['خيار',100],['طماطم',100]],[['برتقال',160],['لوز / عين جمل',25]],[['بيض مسلوق',100],['خبز أسمر (بلدي/توست)',65],['خيار',100]]],
+  [[['خبز أبيض (فينو/شامي)',75],['جبنة قريش',100],['تفاح',140]],[['سمك بلطي مشوي',160],['مكرونة مسلوقة',180],['طماطم',120]],[['موز',120],['زبادي سادة',140]],[['حمص بالطحينة',140],['خبز أسمر (بلدي/توست)',65],['خيار',100]]]
+ ]
+};
+function setupReminderState(){
+ if(!state.reminders||typeof state.reminders!=='object')state.reminders={};
+ reminderMeals.forEach(m=>{
+  const r=state.reminders[m.id];
+  if(!r||!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))state.reminders[m.id]={time:m.time,enabled:false};
+  else r.enabled=r.enabled===true;
+ });
+ if(!state.reminderFired||typeof state.reminderFired!=='object')state.reminderFired={};
+ if(!state.planChoices||typeof state.planChoices!=='object')state.planChoices={};
+}
+function renderReminders(){
+ $('reminderRows').innerHTML=reminderMeals.map(m=>{
+  const r=state.reminders[m.id];
+  return `<div class="reminder-row"><label><input type="checkbox" data-reminder-toggle="${m.id}" ${r.enabled?'checked':''}> ${m.label}</label><input type="time" data-reminder-time="${m.id}" aria-label="توقيت الوجبة · ${m.label}" value="${r.time}" required></div>`;
+ }).join('');
+}
+function updateNotificationStatus(){
+ let message='إشعارات المتصفح غير مدعومة هنا. التنبيهات داخل التطبيق متاحة.';
+ if(typeof Notification!=='undefined'){
+  message=Notification.permission==='granted'?'إشعارات المتصفح مفعلة.':Notification.permission==='denied'?
+   'إشعارات المتصفح محظورة. يمكنك السماح بها من إعدادات المتصفح.':'فعّل إشعارات المتصفح للسماح بالتنبيه خارج الصفحة.';
+ }
+ $('notificationStatus').textContent=message;
+}
+let alertQueue=[],alertTimer=null,alertVisible=false;
+function nextReminderAlert(){
+ if(!alertQueue.length){$('reminderPopup').hidden=true;alertVisible=false;return}
+ const a=alertQueue.shift();alertVisible=true;
+ $('popupTitle').textContent=a.title;$('popupBody').textContent=a.body;$('reminderPopup').hidden=false;
+ restartMotion($('reminderPopup'),'is-showing');
+ clearTimeout(alertTimer);alertTimer=setTimeout(nextReminderAlert,12000);
+}
+function sendMealAlert(title,body,tag){
+ alertQueue.push({title,body});if(!alertVisible)nextReminderAlert();
+ if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
+  try{new Notification(translateWords(title),{body:translateWords(body),...(tag?{tag}:{})})}catch(e){$('notificationStatus').textContent='تعذر عرض إشعار المتصفح. التنبيه داخل التطبيق متاح.'}
+ }
+}
+function checkMealReminders(now=new Date()){
+ const time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ const day=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+ if(!state.reminderFired[day])state.reminderFired[day]={};
+ reminderMeals.forEach(m=>{
+  const r=state.reminders[m.id];
+  if(r.enabled&&r.time===time&&!state.reminderFired[day][m.id]){
+   state.reminderFired[day][m.id]=true;save();
+   sendMealAlert('تذكير الوجبات','حان موعد وجبتك · '+m.label,'nutritrack-'+day+'-'+m.id);
+  }
+ });
+}
+function planVariant(){
+ const day=dayKey();if(!state.planChoices[day])state.planChoices[day]={};
+ const n=state.planChoices[day][currentLang];return Number.isInteger(n)&&n>=0&&n<3?n:0;
+}
+function buildPlan(){
+ const variant=planVariant(),ideas=planIdeas[currentLang][variant],scaled=state.adultPlanning===true;
+ const recipes=ideas.map((items,i)=>{
+  const resolved=items.map(([name,grams])=>({food:foods.findIndex((f,j)=>j>=portionCount&&f[0]===name),grams})).filter(x=>x.food>=0);
+  return scaled?completeRecipe(resolved,i):resolved;
+ });
+ const portions=scaled?solveDailyPlan(recipes,dailyMacroTargets()):recipes;
+ return portions.map((items,i)=>({
+  meal:reminderMeals[i],items,macros:estimatedMacros(items),
+  time:state.reminders?.[reminderMeals[i].id]?.time||reminderMeals[i].time,
+  calories:items.reduce((sum,x)=>sum+foodNutrition(x.food)[0]*x.grams/100,0),
+  tag:dayKey()+':'+currentLang+':'+variant+':'+i
+ }));
+}
+function renderPlan(){
+ const scaled=state.adultPlanning===true,plan=buildPlan();
+ $('planNote').textContent=scaled?'الماكروز تقديرية حسب قيم الأطعمة المخزنة.':'أفكار عامة مرنة للوجبات. يمكنك تعديل الكميات حسب احتياجاتك. للتقدير حسب الهدف، أكمل المستشار للبالغين.';
+ const summary=scaled?matchSummaryMarkup(plan,dailyMacroTargets()):'';
+ $('planMatch').innerHTML=summary;$('advisorPlanMatch').innerHTML=summary;
+ $('planMatch').hidden=!scaled;$('advisorPlanMatch').hidden=!scaled;
+ const matched=!scaled||macroMatch(planTotals(plan),dailyMacroTargets()).matched;
+ if(!matched)$('planNote').textContent='راجع الهدف مع المختص أو جرّب تغيير الخطة. لا تُعرض وجبات مطابقة قبل الوصول إلى هامش 10%.';
+ const cards=(matched?plan:[]).map((p,i)=>{
+  const added=today().some(r=>r.planTag===p.tag);
+  const items=p.items.map(x=>`<li>${esc(foods[x.food][0])} · ${x.grams} ${foods[x.food][1]==='100 مل'?'مل':'جم'}</li>`).join('');
+  return `<article class="plan-meal"><h3>${p.meal.label} · <time dir="ltr">${p.time}</time></h3><ul class="plan-items">${items}</ul>
+   <p class="plan-note">سعرات الوجبة · ${fmt(p.calories)} سعرة ${scaled?`· ${Math.round(p.meal.share*100)}% حصة مستهدفة من الهدف اليومي`:''}</p>
+   <p class="plan-note">ماكروز الوجبة التقريبية · البروتين ${fmt(p.macros[0])} جم · الكربوهيدرات ${fmt(p.macros[1])} جم · الدهون ${fmt(p.macros[2])} جم</p>
+   <button class="plan-add" data-plan-add="${i}" ${added?'disabled':''}>${added?'تمت الإضافة':'＋ إضافة هذه الوجبة ليومي'}</button></article>`;
+ }).join('');
+ $('planList').innerHTML=cards;$('advisorPlanList').innerHTML=cards;$('advisorPlanNote').textContent=$('planNote').textContent;
+}
+
+function initReminders(){
+ setupReminderState();renderReminders();renderPlan();updateNotificationStatus();
+ $('reminderRows').addEventListener('change',e=>{
+  const el=e.target,tid=el.dataset.reminderToggle,id=el.dataset.reminderTime;
+  if(tid&&state.reminders[tid])state.reminders[tid].enabled=el.checked;
+  else if(id&&state.reminders[id]&&/^([01]\d|2[0-3]):[0-5]\d$/.test(el.value))state.reminders[id].time=el.value;
+  else{renderReminders();return}
+  save();checkMealReminders();
+ });
+ $('enableNotifications').onclick=async()=>{
+  if(typeof Notification==='undefined'){updateNotificationStatus();return}
+  try{if(Notification.permission==='default')await Notification.requestPermission();updateNotificationStatus()}
+  catch(e){$('notificationStatus').textContent='تعذر تفعيل الإشعارات. التنبيهات داخل التطبيق متاحة.'}
+ };
+ $('testNotification').onclick=()=>{sendMealAlert('اختبار التنبيه','هذا اختبار لتنبيه الوجبات.');toast('تم إرسال تنبيه الاختبار')};
+ $('closeReminder').onclick=()=>{clearTimeout(alertTimer);nextReminderAlert()};
+ const shuffle=()=>{
+  const day=dayKey(),v=planVariant();state.planChoices[day][currentLang]=(v+1)%3;save();renderPlan();
+ };
+ $('shufflePlan').onclick=shuffle;$('advisorShufflePlan').onclick=shuffle;
+ const addPlannedMeal=e=>{
+  const b=e.target.closest('[data-plan-add]');if(!b)return;
+  const plan=buildPlan();
+  if(state.adultPlanning===true&&!macroMatch(planTotals(plan),dailyMacroTargets()).matched)return;
+  const p=plan[Number(b.dataset.planAdd)];if(!p||today().some(r=>r.planTag===p.tag))return;
+  const rows=today().slice();p.items.forEach(x=>rows.push({food:x.food,qty:x.grams/100,meal:p.meal.meal,planTag:p.tag}));
+  state.days[dayKey()]=rows;save();renderSummary();renderPlan();toast('تمت إضافة الوجبة المقترحة');
+ };
+ $('planList').addEventListener('click',addPlannedMeal);$('advisorPlanList').addEventListener('click',addPlannedMeal);
+ checkMealReminders();setInterval(checkMealReminders,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkMealReminders();renderPlan()}});
+}
+
+registerWords([
+ ['التاريخ والمقارنات','History & Comparisons','Historique et comparaisons'],
+ ['اليوم','Today','Aujourd’hui'],
+ ['الأسبوع الأول','Week 1','Semaine 1'],['الأسبوع الثاني','Week 2','Semaine 2'],
+ ['الأسبوع الثالث','Week 3','Semaine 3'],['الأسبوع الرابع','Week 4','Semaine 4'],
+ ['عرض كل الأسابيع','Show all weeks','Afficher toutes les semaines'],['عرض آخر 4 أسابيع','Show last 4 weeks','Afficher les 4 dernières semaines'],
+ ['سجل التاريخ والمقارنات','History & Progress Comparisons','Historique et comparaisons'],
+ ['متابعة السجل','History tracking','Suivi de l’historique'],
+ ['استعرض ملخصات أيامك وقارن الفترات المسجلة.','Review daily summaries and compare logged periods.','Consultez les résumés et comparez les périodes enregistrées.'],
+ ['حفظ اليوم وإغلاقه','Save & Start New Day','Enregistrer et démarrer un nouveau jour'],
+ ['تم حفظ اليوم وبدء سجل جديد لليوم نفسه','Day saved. A new session started for the same date.','Jour enregistré. Une nouvelle session commence à la même date.'],
+ ['مقارنة التقدم','Progress comparison','Comparaison des périodes'],
+ ['اختر الفترة والمقياس لعرض البيانات.','Choose a period and metric.','Choisissez une période et une mesure.'],
+ ['أسبوعي (آخر 4 أسابيع)','Weekly (last 4 weeks)','Hebdomadaire (4 dernières semaines)'],
+ ['شهري (آخر الشهور)','Monthly (recent months)','Mensuel (derniers mois)'],
+ ['فترة المقارنة','Comparison period','Période de comparaison'],['مقياس الرسم','Chart metric','Mesure du graphique'],
+ ['سجلي الفعلي','My real history','Mon historique réel'],['بيانات تجريبية','Sample data','Données fictives'],
+ ['بيانات تجريبية مختلقة للعرض فقط، منفصلة عن سجلك الفعلي.','Made-up demo data, separate from your real history.','Données fictives de démonstration, séparées de votre historique réel.'],
+ ['متوسط السعرات اليومي','Average daily calories','Calories quotidiennes moyennes'],
+ ['إجمالي السعرات','Total calories','Total des calories'],['الأيام المسجلة','Logged days','Jours enregistrés'],
+ ['يحسب المتوسط من الأيام التي تحتوي على وجبات مسجلة. تشمل الأيام المسجلة أيام الوجبات أو المياه.','Averages use days with meals. Logged days include meals or water.','Les moyennes utilisent les jours avec repas. Les jours enregistrés incluent repas ou eau.'],
+ ['رسم المقارنة','Comparison chart','Graphique comparatif'],['إدارة سجل المقارنات','Manage comparison history','Gérer les comparaisons'],
+ ['البيانات محفوظة في هذا المتصفح.','Data is saved in this browser.','Les données sont enregistrées dans ce navigateur.'],
+ ['تحميل بيانات تجريبية للعرض','Load Sample Data','Charger des données fictives'],['مسح سجل التاريخ','Clear History','Effacer l’historique'],
+ ['البيانات التجريبية منفصلة ولا تستبدل سجلات وجباتك.','Sample data is separate and does not replace your meal logs.','Les données fictives sont séparées et ne remplacent pas vos repas.'],
+ ['مسح سجل التاريخ؟','Clear comparison history?','Effacer l’historique comparatif ?'],
+ ['سيتم مسح ملخصات المقارنة والبيانات التجريبية. تبقى سجلات الوجبات والهدف الحالي محفوظة. ستُنشأ ملخصات جديدة عند التحديثات القادمة.','This clears comparison summaries and sample data. Meal logs and your current goal remain. Future updates create new summaries.','Les résumés comparatifs et données fictives seront effacés. Les repas et l’objectif actuel restent enregistrés. Les prochaines mises à jour créeront de nouveaux résumés.'],
+ ['الأسبوع','Week','Semaine'],['سعرة/يوم','kcal/day','kcal/jour'],['أيام','days','jours'],
+ ['الهدف اليومي المتوسط','Average daily goal','Objectif quotidien moyen'],['أكواب المياه','Water cups','Verres d’eau'],
+ ['لا توجد بيانات للمقارنة','No comparison data','Aucune donnée de comparaison'],
+ ['لا توجد سجلات في هذه الفترة.','No logs in this period.','Aucun enregistrement pour cette période.'],
+ ['عن الفترة السابقة','vs previous period','par rapport à la période précédente'],
+ ['أقرب إلى الهدف','Closer to goal','Plus proche de l’objectif'],['أبعد عن الهدف','Farther from goal','Plus éloigné de l’objectif'],
+ ['الفرق عن الفترة السابقة','Change from previous period','Écart avec la période précédente'],
+ ['فرق إجمالي السعرات','Change in total calories','Écart du total des calories'],
+ ['فرق الأيام المسجلة','Change in logged days','Écart des jours enregistrés'],
+ ['تفاصيل الأيام','Daily details','Détails quotidiens'],
+ ['قد تكون الفترة الحالية غير مكتملة.','The current period may be incomplete.','La période actuelle peut être incomplète.'],
+ ['بعض الأهداف القديمة تقديرية لعدم توفر الهدف الأصلي.','Some older goals are estimated because the original goal was unavailable.','Certains anciens objectifs sont estimés faute de valeur originale.'],
+ ['تم تحميل البيانات التجريبية','Sample data loaded','Données fictives chargées'],['تم مسح سجل المقارنات','Comparison history cleared','Historique comparatif effacé'],
+ ['حفظ اليوم وإغلاقه يحفظ الملخص ويفتح سجلاً جديداً للتاريخ نفسه.','Save & Start New Day archives the session and starts another on the same date.','Enregistrer et démarrer un nouveau jour archive la session et en ouvre une autre à la même date.']
+]);
+function localDateKey(d){
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function dateFromKey(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)}
+function shiftedDate(d,n){const out=new Date(d);out.setDate(out.getDate()+n);return out}
+function validLocalKey(k){return typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)&&localDateKey(dateFromKey(k))===k}
+function syncHistoryToday(){
+ if(state.historyVersion!==1||!state.history||!state.closedDays)return;
+ writeHistoryDate(dayKey(),state.goal,false);
+}
+function writeHistoryDate(d,goal,archived){
+ const closed=state.closedDays[d]||{},oldRows=Array.isArray(closed.rows)?closed.rows:[];
+ const active=Array.isArray(state.days[d])?state.days[d]:[];
+ const rows=oldRows.concat(active),water=(Number.isFinite(closed.water)?closed.water:0)+(Number(state.waterDays[d])||0);
+ const existing=state.history[d];
+ if(!state.days[d]&&!state.closedDays[d]&&!state.waterDays[d]&&existing){
+  state.history[d]={...existing,archived};return;
+ }
+ state.history[d]={calories:Math.round(sum(rows)*100)/100,goal,water,mealCount:rows.length,
+  meals:rows.map(r=>({...r})),goalEstimated:archived&&existing?.goalEstimated===true,archived};
+}
+function checkDateRollover(refresh=true,now=new Date()){
+ const next=localDateKey(now);
+ if(!state.history||!state.closedDays||state.historyVersion!==1)return false;
+ if(!validLocalKey(state.lastActiveDate)){
+  const dates=Object.keys(state.history).filter(d=>validLocalKey(d)&&d<=next&&(state.history[d].mealCount||state.history[d].water)).sort();
+  state.lastActiveDate=dates.includes(next)?next:(dates[dates.length-1]||next);
+  if(state.lastActiveDate===next){save();return false}
+ }
+ const previous=state.lastActiveDate;
+ if(previous===next)return false;
+ const previousGoal=state.history[previous]?.goal;
+ writeHistoryDate(previous,Number.isFinite(previousGoal)&&previousGoal>0?previousGoal:state.goal,true);
+ // A device clock change can revisit a date. Preserve any existing session
+ // in history before opening a fresh dashboard for that date.
+ const rows=Array.isArray(state.days[next])?state.days[next]:[],water=Number(state.waterDays[next])||0;
+ if(rows.length||water){
+  const closed=state.closedDays[next]||{rows:[],water:0};
+  state.closedDays[next]={rows:(Array.isArray(closed.rows)?closed.rows:[]).concat(rows),water:(Number(closed.water)||0)+water};
+ }
+ state.days[next]=[];state.waterDays[next]=0;
+ if(!state.activityChecks)state.activityChecks={};
+ if(state.activityChecks[next]){
+  if(!state.activityArchived)state.activityArchived={};
+  state.activityArchived[next]=state.activityChecks[next];
+ }
+ state.activityChecks[next]={};
+ if(state.activityWaterAdded)delete state.activityWaterAdded[next];
+ state.lastActiveDate=next;writeHistoryDate(next,state.goal,false);save(true);
+ if(refresh){renderSummary();renderActivity();renderPlan();renderHistory()}
+ return true;
+}
+function initDateRollover(){
+ if(checkDateRollover(false)){renderSummary();renderHistory()}
+ setInterval(()=>checkDateRollover(),60000);
+ ['click','input','change','submit'].forEach(type=>document.addEventListener(type,()=>checkDateRollover(),true));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDateRollover()});
+}
+function initializeHistory(){
+ if(!state.history||typeof state.history!=='object'||Array.isArray(state.history))state.history={};
+ if(!state.closedDays||typeof state.closedDays!=='object')state.closedDays={};
+ if(state.historyVersion!==1){
+  const dates=new Set([...Object.keys(state.days),...Object.keys(state.waterDays)]);
+  dates.forEach(d=>{
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||state.history[d])return;
+   const rows=Array.isArray(state.days[d])?state.days[d]:[],water=Number(state.waterDays[d])||0;
+   if(rows.length||water)state.history[d]={calories:sum(rows),goal:state.goal,water,mealCount:rows.length,goalEstimated:d!==dayKey()};
+  });
+  state.historyVersion=1;save();
+ }
+}
+function archiveToday(){
+ const d=dayKey(),rows=today(),water=waterToday();if(!rows.length&&!water)return;
+ const previous=state.closedDays[d]||{rows:[],water:0};
+ state.closedDays[d]={rows:(Array.isArray(previous.rows)?previous.rows:[]).concat(rows),water:(Number(previous.water)||0)+water};
+ state.days[d]=[];state.waterDays[d]=0;save();renderSummary();
+ toast('تم حفظ اليوم وبدء سجل جديد لليوم نفسه');
+}
+let historyView='weekly',historyMetric='avg',historySource='real',historyIndex=null,historyShowAll=false;
+function weekStart(d){return shiftedDate(d,-((d.getDay()+6)%7))}
+function realWeekSpan(){
+ const now=weekStart(dateFromKey(dayKey()));
+ const dates=Object.entries(state.history||{}).filter(([d,r])=>validLocalKey(d)&&d<=dayKey()&&(r.mealCount||r.water)).map(([d])=>d).sort();
+ const first=dates.length?weekStart(dateFromKey(dates[0])):now;
+ return {first,count:Math.max(1,Math.round((now-first)/604800000)+1)};
+}
+function weekLabel(n){return ['الأسبوع الأول','الأسبوع الثاني','الأسبوع الثالث','الأسبوع الرابع'][n-1]||'الأسبوع '+n}
+function historyPeriods(){
+ const now=dateFromKey(dayKey()),out=[];
+ if(historyView==='weekly'){
+  const monday=weekStart(now),demo=historySource==='demo';
+  const count=demo?4:realWeekSpan().count,first=demo?0:historyShowAll?0:Math.max(0,count-4);
+  for(let i=first;i<count;i++){
+   const start=shiftedDate(monday,(i-count+1)*7),end=shiftedDate(start,7);
+   out.push({label:weekLabel(i+1),start:localDateKey(start),end:localDateKey(end)});
+  }
+ }else{
+  for(let i=0;i<6;i++){
+   const start=new Date(now.getFullYear(),now.getMonth()-5+i,1,12),end=new Date(start.getFullYear(),start.getMonth()+1,1,12);
+   out.push({label:new Intl.DateTimeFormat({ar:'ar-EG',en:'en-GB',fr:'fr-FR'}[currentLang],{month:'short',year:'numeric'}).format(start),start:localDateKey(start),end:localDateKey(end)});
+  }
+ }
+ return out;
+}
+function periodStats(start,end,records){
+ let total=0,calDays=0,days=0,water=0,goals=0,estimated=false;
+ Object.entries(records||{}).forEach(([d,r])=>{
+  if(d<start||d>=end||!r)return;
+  const c=Number(r.calories)||0,w=Number(r.water)||0,hasMeals=Number(r.mealCount)>0;
+  if(hasMeals||w>0)days++;
+  if(hasMeals){total+=c;calDays++;goals+=Number(r.goal)||0;estimated=estimated||r.goalEstimated===true}
+  water+=w;
+ });
+ return {total,days,calDays,water,avg:calDays?total/calDays:0,goal:calDays?goals/calDays:0,estimated};
+}
+function previousStart(start){
+ const d=dateFromKey(start);
+ return historyView==='weekly'?localDateKey(shiftedDate(d,-7)):localDateKey(new Date(d.getFullYear(),d.getMonth()-1,1,12));
+}
+function compareStats(a,b){
+ if(!a.calDays||!b.calDays)return {kind:'neutral',text:'لا توجد بيانات للمقارنة'};
+ const diff=a.avg-b.avg,percent=b.avg?diff/b.avg*100:0;
+ const delta=Math.abs(a.avg-a.goal)-Math.abs(b.avg-b.goal);
+ const kind=delta<-.5?'closer':delta>.5?'farther':'neutral';
+ const sign=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+ return {kind,text:sign(Math.round(diff))+' سعرة/يوم · '+sign(Math.round(percent*10)/10)+'%',status:kind==='closer'?'أقرب إلى الهدف':kind==='farther'?'أبعد عن الهدف':''};
+}
+function renderHistory(){
+ const records=historySource==='demo'?state.demoHistory:state.history;
+ const periods=historyPeriods(),stats=periods.map(p=>periodStats(p.start,p.end,records));
+ const hasDemo=Object.keys(state.demoHistory||{}).length>0;
+ $('historySource').hidden=!hasDemo;$('demoLabel').hidden=historySource!=='demo';
+ const canShowAll=historyView==='weekly'&&historySource==='real'&&realWeekSpan().count>4;
+ $('toggleAllWeeks').hidden=!canShowAll;$('toggleAllWeeks').textContent=historyShowAll?'عرض آخر 4 أسابيع':'عرض كل الأسابيع';
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===historyView)));
+ document.querySelectorAll('[data-metric]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.metric===historyMetric)));
+ document.querySelectorAll('[data-source]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.source===historySource)));
+ const index=historyIndex===null?periods.length-1:Math.min(historyIndex,periods.length-1);
+ const values=stats.map(s=>s[historyMetric]),max=Math.max(...values,1);
+ $('historyChart').style.setProperty('--columns',periods.length);
+ $('historyChart').classList.toggle('all-weeks',canShowAll&&historyShowAll);
+ $('historyChart').innerHTML=periods.map((p,i)=>`<button class="history-bar" data-period="${i}" aria-pressed="${i===index}"><span class="history-bar-track"><span class="history-bar-fill" style="height:${values[i]/max*100}%"></span></span><b>${esc(p.label)}</b><small>${fmt(values[i])}</small></button>`).join('');
+ const s=stats[index],p=periods[index];
+ $('historyDetail').innerHTML=`<h3>${esc(p.label)}</h3><div class="result-detail">${p.start} – ${localDateKey(shiftedDate(dateFromKey(p.end),-1))}</div>`+
+ (s.days?`<div class="history-metrics"><div>متوسط السعرات اليومي<b>${fmt(s.avg)}</b></div><div>إجمالي السعرات<b>${fmt(s.total)}</b></div><div>الأيام المسجلة<b>${s.days}</b></div><div>الهدف اليومي المتوسط<b>${fmt(s.goal)}</b></div><div>أكواب المياه<b>${s.water}</b></div></div>`:'<p class="plan-note">لا توجد سجلات في هذه الفترة.</p>');
+ const daily=Object.entries(records||{}).filter(([d,r])=>d>=p.start&&d<p.end&&(r.mealCount||r.water)).sort(([a],[b])=>b.localeCompare(a));
+ if(daily.length)$('historyDetail').innerHTML+='<details><summary>تفاصيل الأيام</summary>'+
+  daily.map(([d,r])=>`<div class="history-row"><span>${esc(d)}</span><span>${fmt(r.calories)} سعرة · الهدف ${fmt(r.goal)} · ${fmt(r.water)} أكواب</span></div>`).join('')+'</details>';
+ $('historyComparisons').innerHTML=periods.map((p,i)=>{
+  const prev=periodStats(previousStart(p.start),p.start,records),c=compareStats(stats[i],prev);
+  const diff=historyView==='weekly'?stats[i].total-prev.total:stats[i].days-prev.days;
+  const extra=stats[i].days&&prev.days?`<small class="result-detail">${historyView==='weekly'?'فرق إجمالي السعرات':'فرق الأيام المسجلة'} · ${diff>0?'+':diff<0?'−':''}${fmt(Math.abs(diff))}</small>`:'';
+  return `<div class="comparison-row"><div><b>${esc(p.label)}</b><br>${extra}</div><span class="compare-badge ${c.kind}">${esc(c.text)}${c.status?' · '+c.status:''}</span></div>`;
+ }).join('')+(stats.some(s=>s.estimated)?'<p class="plan-note">بعض الأهداف القديمة تقديرية لعدم توفر الهدف الأصلي.</p>':'');
+}
+function loadDemoHistory(){
+ const demo={},todayDate=dateFromKey(dayKey());
+ const sample=[['شوفان جاف',60,'فطار'],['حليب كامل الدسم',200,'فطار'],['بيض مسلوق',100,'فطار'],['فراخ مشوية (بدون جلد)',180,'غداء'],['أرز أبيض مسلوق',220,'غداء'],['خيار',120,'غداء'],['زبادي سادة',180,'سناك'],['موز',120,'سناك'],['شوربة عدس',300,'عشاء'],['خبز أسمر (بلدي/توست)',100,'عشاء']];
+ const base=sample.map(([name,g,meal])=>({food:foods.findIndex((f,i)=>i>=portionCount&&f[0]===name),qty:g/100,meal})).filter(r=>r.food>=0);
+ for(let i=0;i<84;i++){
+  if(i>0&&i%13===0)continue;
+  const d=localDateKey(shiftedDate(todayDate,-i)),target=1970+Math.sin(i*.43)*180+Math.sin(i*.12)*100;
+  const factor=target/sum(base),rows=base.map(r=>({...r,qty:Math.round(r.qty*factor*100)/100}));
+  demo[d]={calories:Math.round(sum(rows)),goal:2000,water:6+(i%4),mealCount:rows.length,rows,goalEstimated:false};
+ }
+ state.demoHistory=demo;historySource='demo';historyIndex=null;historyShowAll=false;save(true);renderHistory();toast('تم تحميل البيانات التجريبية');
+}
+function initHistory(){
+ initializeHistory();
+ $('archiveDay').onclick=archiveToday;
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{historyView=b.dataset.view;historyIndex=null;historyShowAll=false;renderHistory()});
+ document.querySelectorAll('[data-metric]').forEach(b=>b.onclick=()=>{historyMetric=b.dataset.metric;renderHistory()});
+ document.querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>{historySource=b.dataset.source;historyIndex=null;historyShowAll=false;renderHistory()});
+ $('toggleAllWeeks').onclick=()=>{historyShowAll=!historyShowAll;historyIndex=null;renderHistory()};
+ $('historyChart').addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(b){historyIndex=Number(b.dataset.period);renderHistory()}});
+ $('loadDemo').onclick=loadDemoHistory;
+ $('clearHistory').onclick=()=>$('clearHistoryDialog').showModal();
+ $('confirmClearHistory').onclick=()=>{
+  state.history={};state.demoHistory={};historySource='real';historyIndex=null;historyShowAll=false;save(true);
+  $('clearHistoryDialog').close();renderHistory();renderSummary();toast('تم مسح سجل المقارنات');
+ };
+ renderHistory();renderSummary();
+}
+
+registerWords([
+ ['اقتراح نشاط','Activity plan','Programme d’activité'],
+ ['＋ إضافة هذه الوجبة ليومي','＋ Add this meal to today','＋ Ajouter ce repas au journal du jour'],
+ ['تغيير الخطة','Shuffle Plan','Changer le plan']
+]);
+// Values per 100 g/ml. Energy comes from the built-in catalog; macros are
+// approximate reference profiles and vary with recipe and brand.
+const nutrientProfiles={
+ 'فول مدمس سادة':[7.6,19.7,.4],'بيض مسلوق':[12.6,1.1,10.6],
+ 'خبز أسمر (بلدي/توست)':[9,43,2.5],'فراخ مشوية (بدون جلد)':[25.5,0,3],
+ 'أرز أبيض مسلوق':[2.7,25.8,.3],'خيار':[.7,2.2,.1],'طماطم':[.9,3.9,.2],
+ 'تفاح':[.3,14,.2],'زبادي سادة':[3.5,4.7,2.4],'جبنة قريش':[17,3,4],
+ 'جبنة رومي':[25,2,23],'سمك بلطي مشوي':[20,0,2.2],'ملوخية مطبوخة':[3.5,5.7,.8],
+ 'موز':[1.1,22.8,.3],'فول سوداني':[25.8,16.1,49.2],'شوربة عدس':[5,15,2.2],
+ 'لحم بقري ستيك':[26,0,19],'مكرونة مسلوقة':[5.8,21,.9],'برتقال':[.9,10.7,.1],
+ 'شوفان جاف':[16.9,66.3,6.9],'حليب كامل الدسم':[3.2,4.8,3.3],
+ 'خبز أبيض (فينو/شامي)':[8,47,2.5],'سلمون مشوي':[20,0,3.5],
+ 'حمص بالطحينة':[7.9,14.3,9.6],'مانجو':[.8,15,.4],'لوز / عين جمل':[20,15,53],
+ 'زيت زيتون':[0,0,100],'زبادي يوناني سادة':[10,3.9,1.9]
+};
+function foodNutrition(index){
+ const food=foods[index],profile=food&&nutrientProfiles[food[0]];
+ if(!profile)throw Error('Missing food macro profile');
+ return [food[2],...profile];
+}
+function estimatedMacros(items){
+ return items.reduce((sum,x)=>{
+  const n=foodNutrition(x.food);return sum.map((v,k)=>v+n[k+1]*x.grams/100);
+ },[0,0,0]);
+}
+function dailyMacroTargets(calories=state.goal,goal=state.planGoalType||'maintain',special=state.planSpecial||'normal'){
+ const ratios=macroRatios(goal,special);
+ return [calories,...ratios.map((r,i)=>calories*r/100/[4,4,9][i])];
+}
+function completeRecipe(items,mealIndex){
+ const out=items.map(x=>({...x}));
+ const has=name=>out.some(x=>foods[x.food][0]===name);
+ function add(name,grams){
+  if(has(name))return;
+  const food=foods.findIndex((f,i)=>i>=portionCount&&f[0]===name);
+  if(food>=0)out.push({food,grams});
+ }
+ if(mealIndex===0&&!has('بيض مسلوق')&&!has('جبنة قريش'))add('جبنة قريش',100);
+ if(mealIndex===1)add('زيت زيتون',8);
+ if(mealIndex===2){
+  const plain=out.findIndex(x=>foods[x.food][0]==='زبادي سادة');
+  if(plain>=0)out.splice(plain,1);
+  add('زبادي يوناني سادة',160);
+  if(!has('فول سوداني'))add('لوز / عين جمل',15);
+ }
+ if(mealIndex===3){
+  add('جبنة قريش',130);
+  add('زيت زيتون',5);
+ }
+ return out;
+}
+function planTotals(meals){
+ return meals.reduce((sum,meal)=>[sum[0]+meal.calories,...sum.slice(1).map((v,k)=>v+meal.macros[k])],[0,0,0,0]);
+}
+function macroMatch(totals,targets){
+ const errors=targets.map((t,i)=>t>0?Math.abs(totals[i]-t)/t:Infinity);
+ return {errors,matched:errors.every(e=>e<=.10+1e-9)};
+}
+function solveDailyPlan(recipes,targets){
+ // Fit the whole day jointly. Meal energy shares are a secondary objective.
+ // Bound each portion near its recipe amount, then round to whole grams.
+ const baseEnergy=recipes.flat().reduce((s,x)=>s+foods[x.food][2]*x.grams/100,0);
+ const scale=Math.min(2.25,Math.max(.45,targets[0]/Math.max(baseEnergy,1)));
+ const vars=recipes.flatMap((items,meal)=>items.map(x=>{
+  const base=x.grams*scale;
+  return {food:x.food,meal,base,grams:base,lo:Math.max(1,base*.25),hi:Math.max(2,base*3),
+   vector:foodNutrition(x.food).map(v=>v/100)};
+ }));
+ const actual=[0,0,0,0],mealEnergy=[0,0,0,0];
+ vars.forEach(v=>{v.vector.forEach((n,k)=>actual[k]+=n*v.grams);mealEnergy[v.meal]+=v.vector[0]*v.grams});
+ const mealTargets=reminderMeals.map(m=>targets[0]*m.share);
+ const weights=targets.map(t=>12/Math.max(t*t,1));
+ const mealWeights=mealTargets.map(t=>1/Math.max(t*t,1));
+ for(let pass=0;pass<800;pass++){
+  let maxChange=0;
+  vars.forEach(v=>{
+   const penalty=.00002/Math.max(v.base*v.base,1);
+   let num=penalty*(v.grams-v.base),den=penalty;
+   v.vector.forEach((n,k)=>{num+=weights[k]*n*(actual[k]-targets[k]);den+=weights[k]*n*n});
+   num+=mealWeights[v.meal]*v.vector[0]*(mealEnergy[v.meal]-mealTargets[v.meal]);
+   den+=mealWeights[v.meal]*v.vector[0]*v.vector[0];
+   const next=Math.max(v.lo,Math.min(v.hi,v.grams-num/den)),change=next-v.grams;
+   if(Math.abs(change)>maxChange)maxChange=Math.abs(change);
+   v.grams=next;v.vector.forEach((n,k)=>actual[k]+=n*change);mealEnergy[v.meal]+=v.vector[0]*change;
+  });
+  if(maxChange<.00001)break;
+ }
+ return recipes.map((_,i)=>vars.filter(v=>v.meal===i).map(v=>({food:v.food,grams:Math.max(1,Math.round(v.grams))})));
+}
+function matchSummaryMarkup(plan,targets){
+ const totals=planTotals(plan),result=macroMatch(totals,targets);
+ const labels=['السعرات','البروتين','الكربوهيدرات','الدهون'],units=['سعرة','جم','جم','جم'];
+ return '<div class="match-card"><h3>مطابقة الهدف</h3><p class="plan-note">'+(result.matched?'الخطة ضمن 10% من كل هدف.':'تعذر الوصول إلى هامش 10% لكل هدف بهذه الحصص.')+'</p>'+
+ labels.map((label,i)=>{
+  const ok=result.errors[i]<=.10+1e-9,pct=targets[i]>0?totals[i]/targets[i]*100:0;
+  return '<div class="match-row"><div><b>'+label+'</b><span> '+fmt(pct)+'%</span></div>'+
+   '<div class="match-values">الهدف '+fmt(targets[i])+' '+units[i]+' · المقترح في الخطة '+fmt(totals[i])+' '+units[i]+'</div>'+
+   '<div class="match-track"><i class="'+(ok?'match-ok':'match-warn')+'" style="width:'+Math.max(0,Math.min(100,pct))+'%"></i></div></div>';
+ }).join('')+'</div>';
+}
+registerWords([
+ ['مطابقة الهدف','Macro Match Summary','Correspondance des objectifs'],
+ ['الخطة ضمن 10% من كل هدف.','The plan is within 10% of every target.','Le plan est à moins de 10 % de chaque objectif.'],
+ ['تعذر الوصول إلى هامش 10% لكل هدف بهذه الحصص.','These portions could not reach the 10% margin for every target.','Ces portions ne permettent pas d’atteindre la marge de 10 % pour chaque objectif.'],
+ ['راجع الهدف مع المختص أو جرّب تغيير الخطة. لا تُعرض وجبات مطابقة قبل الوصول إلى هامش 10%.','Review the goal with a professional or shuffle. Meals are shown only when every target is within 10%.','Vérifiez l’objectif avec un professionnel ou changez le plan. Les repas sont affichés lorsque chaque objectif est à moins de 10 %.'],
+ ['السعرات','Calories','Calories'],['المقترح في الخطة','Plan total','Total proposé'],
+ ['زيت زيتون','Olive oil','Huile d’olive'],
+ ['زبادي يوناني سادة','Plain Greek yogurt','Yaourt grec nature'],
+ ['الماكروز تقديرية حسب قيم الأطعمة المخزنة.','Macros are estimates from the stored food profiles.','Les macronutriments sont estimés à partir des profils enregistrés.']
+]);
+
+registerWords([
+ ['قائمة نشاط اليوم','Today’s activity checklist','Liste d’activité du jour'],
+ ['اختر ما يناسب قدرتك وخذ فترات راحة. توقف إذا شعرت بألم أو دوار.','Choose activities within your ability and take breaks. Stop if you feel pain or dizziness.','Adaptez les activités à vos capacités et faites des pauses. Arrêtez en cas de douleur ou de vertiges.'],
+ ['مشي خفيف لمدة 20 دقيقة، نحو 2000–2500 خطوة حسب سرعتك','Easy walk for 20 minutes, roughly 2,000–2,500 steps depending on pace','Marche légère pendant 20 minutes, environ 2 000 à 2 500 pas selon le rythme'],
+ ['إطالات لطيفة للرقبة والظهر لمدة 5 دقائق كل ساعتين من الجلوس','Gentle neck and back stretches for 5 minutes every 2 hours of sitting','Étirements doux du cou et du dos pendant 5 minutes toutes les 2 heures assises'],
+ ['استخدم السلم مرة أو مرتين بدلاً من المصعد إذا كان مناسباً لك','Use the stairs once or twice instead of the elevator if comfortable','Prenez les escaliers une ou deux fois au lieu de l’ascenseur si cela vous convient'],
+ ['مشي مريح أو دراجة لمدة 20–25 دقيقة','Comfortable walk or cycling for 20–25 minutes','Marche ou vélo à un rythme confortable pendant 20 à 25 minutes'],
+ ['تمارين مرونة لطيفة لمدة 5 دقائق','Gentle mobility exercises for 5 minutes','Exercices de mobilité douce pendant 5 minutes'],
+ ['خذ استراحة حركة قصيرة أثناء الجلوس الطويل','Take a short movement break during long periods of sitting','Faites une courte pause active lorsque vous restez longtemps assis'],
+ ['مشي سريع أو دراجة لمدة 35 دقيقة','Brisk walk or cycling for 35 minutes','Marche rapide ou vélo pendant 35 minutes'],
+ ['تمارين بوزن الجسم: 3 مجموعات × 10 ضغط وسكوات، وبلانك 30 ثانية؛ عدّلها حسب قدرتك','Bodyweight: 3 sets of 10 push-ups and squats, plus a 30-second plank. Adapt to your ability.','Poids du corps : 3 séries de 10 pompes et squats, puis une planche de 30 secondes. Adaptez à vos capacités.'],
+ ['إطالات خفيفة بعد التمرين لمدة 5 دقائق','Light stretches after exercise for 5 minutes','Étirements légers après l’exercice pendant 5 minutes'],
+ ['تمرين مقاومة بالحديد أو وزن الجسم لمدة 45–60 دقيقة مع فترات راحة','Resistance training with weights or bodyweight for 45–60 minutes, with breaks','Renforcement avec poids ou poids du corps pendant 45 à 60 minutes, avec des pauses'],
+ ['كارديو مثل الجري أو نط الحبل أو السباحة لمدة 20 دقيقة','Cardio such as running, skipping or swimming for 20 minutes','Cardio comme la course, la corde à sauter ou la natation pendant 20 minutes'],
+ ['مشي للتهدئة لمدة 5 دقائق واشرب حسب عطشك','Cool-down walk for 5 minutes and drink according to thirst','Marche de récupération pendant 5 minutes et buvez selon votre soif'],
+ ['إضافة كوبين إلى عداد المياه','Add two cups to water tracker','Ajouter deux verres au suivi de l’eau'],
+ ['استخدم زر المياه فقط إذا شربت الكوبين بالفعل.','Use the water button only if you drank both cups.','Utilisez ce bouton uniquement si vous avez bu les deux verres.'],
+ ['تم تحديث قائمة النشاط','Activity checklist updated','Liste d’activité mise à jour'],
+ ['عرض خطة الوجبات','View meal plan','Voir le plan des repas'],
+ ['تقديرات الماكروز من قيم غذائية تقريبية؛ راجع الملصق أو المختص عند الحاجة.','Macro estimates use approximate food profiles. Check labels or consult a professional when needed.','Les macronutriments sont estimés à partir de profils approximatifs. Vérifiez les étiquettes ou consultez un professionnel si nécessaire.'],
+ ['الساعة','Time','Heure'],['سعرات الوجبة','Meal calories','Calories du repas'],['ماكروز الوجبة التقريبية','Estimated meal macros','Macronutriments estimés du repas']
+]);
+const activityPlans={
+ '1.2':['مشي خفيف لمدة 20 دقيقة، نحو 2000–2500 خطوة حسب سرعتك','إطالات لطيفة للرقبة والظهر لمدة 5 دقائق كل ساعتين من الجلوس','استخدم السلم مرة أو مرتين بدلاً من المصعد إذا كان مناسباً لك'],
+ '1.375':['مشي مريح أو دراجة لمدة 20–25 دقيقة','تمارين مرونة لطيفة لمدة 5 دقائق','خذ استراحة حركة قصيرة أثناء الجلوس الطويل'],
+ '1.55':['مشي سريع أو دراجة لمدة 35 دقيقة','تمارين بوزن الجسم: 3 مجموعات × 10 ضغط وسكوات، وبلانك 30 ثانية؛ عدّلها حسب قدرتك','إطالات خفيفة بعد التمرين لمدة 5 دقائق'],
+ '1.725':['تمرين مقاومة بالحديد أو وزن الجسم لمدة 45–60 دقيقة مع فترات راحة','كارديو مثل الجري أو نط الحبل أو السباحة لمدة 20 دقيقة','مشي للتهدئة لمدة 5 دقائق واشرب حسب عطشك']
+};
+function activityLevel(){return Object.hasOwn(activityPlans,state.activityLevel)?state.activityLevel:'1.2'}
+function activityChecks(){
+ const day=dayKey(),level=activityLevel();
+ if(!state.activityChecks)state.activityChecks={};
+ if(!state.activityChecks[day])state.activityChecks[day]={};
+ if(!Array.isArray(state.activityChecks[day][level]))state.activityChecks[day][level]=[false,false,false];
+ return state.activityChecks[day][level];
+}
+function renderActivity(){
+ const level=activityLevel(),checks=activityChecks();
+ $('activityLevelSelect').value=level;
+ $('activityList').innerHTML=activityPlans[level].map((text,i)=>`<label class="activity-item"><input type="checkbox" data-activity-check="${i}" ${checks[i]?'checked':''}><span>${text}</span></label>`).join('');
+ $('activityProgress').textContent=checks.filter(Boolean).length+' / '+activityPlans[level].length+' · قائمة نشاط اليوم';
+ $('activityWater').hidden=level!=='1.725'||!!state.activityWaterAdded?.[dayKey()];
+ $('activityWaterNote').hidden=$('activityWater').hidden;
+}
+function setActivityLevel(level){
+ if(!Object.hasOwn(activityPlans,level))return;
+ state.activityLevel=level;$('advActivity').value=level;clearAdvice();save();renderActivity();
+}
+function initActivity(){
+ if(!Object.hasOwn(activityPlans,state.activityLevel))state.activityLevel='1.2';
+ $('advActivity').value=state.activityLevel;
+ $('activityLevelSelect').onchange=e=>setActivityLevel(e.target.value);
+ $('advActivity').addEventListener('change',e=>setActivityLevel(e.target.value));
+ $('activityList').addEventListener('change',e=>{
+  const id=e.target.dataset.activityCheck;if(id===undefined||!['0','1','2'].includes(id))return;
+  activityChecks()[Number(id)]=e.target.checked;save();
+  $('activityProgress').textContent=activityChecks().filter(Boolean).length+' / 3 · قائمة نشاط اليوم';
+ });
+ $('activityWater').onclick=()=>{
+  if(activityLevel()!=='1.725'||state.activityWaterAdded?.[dayKey()])return;
+  if(!state.activityWaterAdded)state.activityWaterAdded={};
+  state.activityWaterAdded[dayKey()]=true;setWater(waterToday()+2);renderActivity();
+ };
+ renderActivity();
+}
+
+if(typeof MutationObserver!=='undefined'){
+ initLanguage(state.lang,lang=>{state.lang=lang;save();renderFoods();renderSummary();renderPlan();renderHistory()});
+ renderSummary();
+}
+// Export only this app's in-memory data and remove only its storage key on reset.
+$('exportAppData').onclick=()=>{
+ try {
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;link.download='NutriTrack-'+dayKey()+'.json';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ } catch(e) { toast('تعذر تصدير البيانات'); }
+};
+$('resetAppData').onclick=()=>$('resetAppDialog').showModal();
+$('confirmResetApp').onclick=()=>{
+ try { localStorage.removeItem(key); }
+ catch(e) { $('resetAppDialog').close();toast('تعذر حذف البيانات المحلية');return; }
+ location.reload();
+};
+initHistory();
+initDateRollover();
+initActivity();
+initReminders();
+</script>
+</body>
+</html>
